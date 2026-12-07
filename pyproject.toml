@@ -53,8 +53,8 @@ test = [
 quality = [
     "lint-my-headers==0.8.0",
     "ruff==0.17.6",
-    "ty==0.0.115",
-    "prek==0.5.12",
+    "ty==1.1.0",
+    "prek==0.6.0",
 ]
 docs = [
     # cf. https://github.com/mkdocs/catalog
