@@ -71,7 +71,118 @@ Debugging one surprising classifier result? Use the [predicted-versus-expected a
 
 ## Quick Tour
 
-### Explain a prediction
+### Start here
+
+**No install:** try the [demo in your browser](https://huggingface.co/spaces/frgfm/torch-cam), or run the [quicktour notebook in Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/quicktour.ipynb).
+
+**On your machine**, with Python 3.11 or higher:
+
+```shell
+pip install torchcam torchvision
+```
+
+Then run the next three code blocks in order. A CPU is enough. The first run downloads the ResNet-18 weights (about 45 MB).
+
+<!-- --8<-- [start:quickstart-input] -->
+```python
+from urllib.request import urlretrieve
+from torchvision.io import decode_image
+from torchvision.models import get_model, get_model_weights
+
+# Get a model and an image
+weights = get_model_weights("resnet18").DEFAULT
+model = get_model("resnet18", weights=weights).eval()
+preprocess = weights.transforms()
+urlretrieve("https://github.com/pytorch/hub/raw/master/images/dog.jpg", "dog.jpg")
+img = decode_image("dog.jpg")
+
+input_tensor = preprocess(img)
+```
+<!-- --8<-- [end:quickstart-input] -->
+
+Compute the class activation map (CAM), a grid that scores how strongly each image region is linked to a class:
+
+<!-- --8<-- [start:quickstart-cam] -->
+```python hl_lines="3 6"
+from torchcam.methods import LayerCAM
+
+with LayerCAM(model) as cam_extractor:
+  out = model(input_tensor.unsqueeze(0))
+  # Retrieve the CAM by passing the class index and the model output
+  activation_map = cam_extractor(out.squeeze(0).argmax().item(), out)
+```
+<!-- --8<-- [end:quickstart-cam] -->
+
+Here `class_idx` (the first argument) is the index of the class to explain in the model's logits, its raw scores before softmax. `out.squeeze(0).argmax().item()` picks the top prediction. To explain another class, look up its index by name, for example `weights.meta["categories"].index("tabby")`. The extractor returns one activation map per target layer.
+
+Show the raw map and overlay it on the image:
+
+<!-- --8<-- [start:quickstart-overlay] -->
+```python hl_lines="4 12"
+import matplotlib.pyplot as plt
+from torchvision.transforms.v2.functional import to_pil_image
+from torchvision.transforms.functional import center_crop, resize
+from torchcam.utils import overlay_mask
+
+# Use the same spatial transforms as inference, before normalization.
+model_image = center_crop(
+    resize(img, preprocess.resize_size, interpolation=preprocess.interpolation, antialias=preprocess.antialias),
+    preprocess.crop_size,
+)
+cam = activation_map[0].squeeze(0)
+overlay = overlay_mask(to_pil_image(model_image), to_pil_image(cam, mode="F"), colormap="viridis", alpha=0.5)
+
+fig, (left, right) = plt.subplots(1, 2, figsize=(9, 4), layout="constrained")
+heatmap = left.imshow(cam.numpy(), cmap="viridis", vmin=0, vmax=1)
+fig.colorbar(heatmap, ax=left, label="Relative activation")
+left.set_title("Raw map")
+right.imshow(overlay)
+right.set_title("Overlay")
+for ax in (left, right):
+    ax.axis("off")
+fig.savefig("heatmap.png")
+plt.show()
+```
+<!-- --8<-- [end:quickstart-overlay] -->
+
+![Two views of one LayerCAM result for a Samoyed photo. Left: the raw 7 by 7 map with a color scale from 0 to 1, strongest at row 2, column 2, in the upper left. Right: the map over the photo, with yellow on the dog's face.](https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/heatmap.jpg)
+
+### How to read a heatmap
+
+<!-- --8<-- [start:heatmap-guide] -->
+- **Color:** in the example above, yellow is strongest and dark purple is weakest. Without a `colormap` argument, `overlay_mask` uses `jet`: red is strongest and blue is weakest.
+- **Scale:** each map is scaled on its own from 0 to 1. The values are not probabilities. Do not compare colors between images, classes or methods.
+- **Detail:** the raw map is a coarse grid, here 7 by 7, stretched over the image. Its edges are not object outlines.
+- **Overlay:** `overlay_mask` squares the values before coloring them, so weak regions look weaker. Read values from the raw map.
+
+You can also read the result as text:
+
+```python
+class_idx = out.argmax().item()
+rows, cols = cam.shape
+row, col = divmod(cam.argmax().item(), cols)
+print(f"{weights.meta['categories'][class_idx]}: {out.softmax(-1)[0, class_idx]:.1%}")
+print(f"Strongest cell: row {row + 1} of {rows}, column {col + 1} of {cols}, from the top left")
+print(f"Cells above half of the maximum: {(cam > 0.5).float().mean():.0%}")
+```
+
+**What a heatmap does not prove:** it shows where a method links the image to a class score. It does not prove that the model is right, that the region caused the decision, or that the model is safe to use. Do not use it alone for a medical or other high-stakes decision.
+
+- **If two methods disagree,** neither is right by default: each measures something different. Check that both use the same class and layer, then [measure how the score changes](https://docs.fgfm.dev/torch-cam/reference/metrics/) when the highlighted regions are masked. Do not just keep the map that looks best.
+- **If you doubt a map,** compute it again with an untrained copy of the model (`weights=None`). If both maps look alike, the map says little about [what the model learned](https://arxiv.org/abs/1810.03292).
+- **If a map is blank,** it is uninformative. It does not mean that a feature is absent. See [Troubleshooting](https://docs.fgfm.dev/torch-cam/getting-started/troubleshooting/).
+<!-- --8<-- [end:heatmap-guide] -->
+
+### Choose a method and layer
+
+A CAM extractor wraps your model with [hooks](https://pytorch.org/tutorials/beginner/former_torchies/nnft_tutorial.html#forward-and-backward-function-hooks), functions that PyTorch calls during the forward and backward passes. You run your model as usual, and the extractor collects what it needs.
+
+- **Method:** replace `LayerCAM` with any extractor from the [documentation](https://docs.fgfm.dev/torch-cam/reference/methods/).
+- **Layer:** by default, the map comes from the last non-reduced convolutional layer. Pass `target_layer` to the constructor to use another one.
+
+### Save the evidence
+
+`explain()` runs the model, computes the maps and writes them to a folder with a machine-readable manifest:
 
 ```python
 from urllib.request import urlretrieve
@@ -124,91 +235,6 @@ For additive embedding-path contributions, use `TokenIG`. Token effects are not 
 values beside each decision's probability for a simple CAM-style display.
 See [Text decision models](https://docs.fgfm.dev/torch-cam/getting-started/text-decisions/) for masks, baselines,
 efficiency, the result contract, and Laya integration.
-
-### Setting your CAM
-
-TorchCAM leverages [PyTorch hooking mechanisms](https://pytorch.org/tutorials/beginner/former_torchies/nnft_tutorial.html#forward-and-backward-function-hooks) to seamlessly retrieve all required information to produce the class activation without additional efforts from the user. Each CAM object acts as a wrapper around your model.
-
-You can find the exhaustive list of supported CAM methods in the [documentation](https://docs.fgfm.dev/torch-cam/reference/methods/), then use it as follows:
-
-```python
-from torchvision.models import get_model, get_model_weights
-from torchcam.methods import LayerCAM
-
-# Define your model
-model = get_model("resnet18", weights=get_model_weights("resnet18").DEFAULT).eval()
-# Set your CAM extractor
-cam_extractor = LayerCAM(model)
-```
-
-*Please note that by default, the layer at which the CAM is retrieved is set to the last non-reduced convolutional layer. If you wish to investigate a specific layer, use the `target_layer` argument in the constructor.*
-
-### Retrieving the class activation map
-
-Once your CAM extractor is set, you only need to use your model to infer on your data as usual. If any additional information is required, the extractor will get it for you automatically.
-
-<!-- --8<-- [start:quickstart-input] -->
-```python
-from urllib.request import urlretrieve
-from torchvision.io import decode_image
-from torchvision.models import get_model, get_model_weights
-
-# Get a model and an image
-weights = get_model_weights("resnet18").DEFAULT
-model = get_model("resnet18", weights=weights).eval()
-preprocess = weights.transforms()
-urlretrieve("https://github.com/pytorch/hub/raw/master/images/dog.jpg", "dog.jpg")
-img = decode_image("dog.jpg")
-
-input_tensor = preprocess(img)
-```
-<!-- --8<-- [end:quickstart-input] -->
-
-Compute the class activation map:
-
-<!-- --8<-- [start:quickstart-cam] -->
-```python hl_lines="3 6"
-from torchcam.methods import LayerCAM
-
-with LayerCAM(model) as cam_extractor:
-  out = model(input_tensor.unsqueeze(0))
-  # Retrieve the CAM by passing the class index and the model output
-  activation_map = cam_extractor(out.squeeze(0).argmax().item(), out)
-```
-<!-- --8<-- [end:quickstart-cam] -->
-
-Here `class_idx` (the first argument) is the index in the model's output logits of the class you want to explain — `out.squeeze(0).argmax().item()` picks the top prediction, but you can pass any class index. The extractor returns one activation map per target layer.
-
-If you want to visualize your heatmap, you only need to cast the CAM to a numpy ndarray:
-
-```python
-import matplotlib.pyplot as plt
-# Visualize the raw CAM
-plt.imshow(activation_map[0].squeeze(0).numpy()); plt.axis('off'); plt.tight_layout(); plt.show()
-```
-
-![A 7 by 7 heatmap: brightest in the central column from the middle row down, and darkest at the edges.](https://github.com/frgfm/torch-cam/releases/download/v0.1.2/raw_heatmap.png)
-
-Or if you wish to overlay it on your input image:
-
-<!-- --8<-- [start:quickstart-overlay] -->
-```python hl_lines="4 11"
-import matplotlib.pyplot as plt
-from torchvision.transforms.v2.functional import to_pil_image
-from torchvision.transforms.functional import center_crop, resize
-from torchcam.utils import overlay_mask
-
-# Use the same spatial transforms as inference, before normalization.
-model_image = center_crop(
-    resize(img, preprocess.resize_size, interpolation=preprocess.interpolation, antialias=preprocess.antialias),
-    preprocess.crop_size,
-)
-result = overlay_mask(to_pil_image(model_image), to_pil_image(activation_map[0].squeeze(0), mode='F'), alpha=0.5)
-plt.imshow(result); plt.axis('off'); plt.tight_layout(); plt.show()
-```
-<!-- --8<-- [end:quickstart-overlay] -->
-
-![The heatmap overlaid on a border collie photo: red over the dog's face and chest, fading through yellow and green to blue in the background.](https://github.com/frgfm/torch-cam/releases/download/v0.1.2/overlayed_heatmap.png)
 
 > [!TIP]
 > Using your own (non-torchvision) model, a Vision Transformer, 3D/video data, or batched inputs? Read the [**Advanced usage guide**](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/) — it also covers how to choose the right `target_layer` and CAM method.
@@ -409,6 +435,8 @@ Each notebook includes setup cells that pin a development snapshot with fixes af
 | [Vision Transformers](https://github.com/frgfm/notebooks/blob/main/torch-cam/vision_transformers.ipynb) | Explain a torchvision ViT with LeGrad and token-based GradCAM | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/vision_transformers.ipynb) |
 | [Latency benchmark](https://github.com/frgfm/notebooks/blob/main/torch-cam/latency_benchmark.ipynb) | Measure CAM extraction and end-to-end latency on your hardware | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/latency_benchmark.ipynb) |
 | [Performance benchmark](https://github.com/frgfm/notebooks/blob/main/torch-cam/performance_benchmark.ipynb) | Evaluate confidence and deletion/insertion faithfulness with an explicit baseline | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/performance_benchmark.ipynb) |
+| [Validation audit](https://github.com/frgfm/notebooks/blob/main/torch-cam/validation_audit.ipynb) | Check a fixed set of failures and successful controls, and save a report | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/validation_audit.ipynb) |
+| [Shortcut diagnosis and repair](https://github.com/frgfm/notebooks/blob/main/torch-cam/shortcut_repair.ipynb) | Train a model that relies on a shortcut, then test whether CAM-guided training repairs it | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/shortcut_repair.ipynb) |
 
 ## Author
 

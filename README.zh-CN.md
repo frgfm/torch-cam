@@ -309,6 +309,8 @@ python scripts/eval_latency.py SmoothGradCAMpp
 | [Vision Transformer](https://github.com/frgfm/notebooks/blob/main/torch-cam/vision_transformers.ipynb) | 使用 LeGrad 和基于 token 的 GradCAM 解释 torchvision ViT | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/vision_transformers.ipynb) |
 | [延迟评测](https://github.com/frgfm/notebooks/blob/main/torch-cam/latency_benchmark.ipynb) | 在自己的硬件上测量 CAM 提取延迟和端到端延迟 | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/latency_benchmark.ipynb) |
 | [效果评测](https://github.com/frgfm/notebooks/blob/main/torch-cam/performance_benchmark.ipynb) | 指定基线，评估置信度指标和删除/插入忠实度指标 | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/performance_benchmark.ipynb) |
+| [验证集审查](https://github.com/frgfm/notebooks/blob/main/torch-cam/validation_audit.ipynb) | 检查一组固定的失败样本和成功对照样本，并保存报告 | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/validation_audit.ipynb) |
+| [捷径诊断与修复](https://github.com/frgfm/notebooks/blob/main/torch-cam/shortcut_repair.ipynb) | 训练一个依赖捷径特征的模型，并检验 CAM 引导训练能否修复它 | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/shortcut_repair.ipynb) |
 
 ### 社区教程
 

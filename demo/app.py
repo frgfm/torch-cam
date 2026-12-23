@@ -216,7 +216,7 @@ def extract_cam(
 
 def colorize_cam(cam):
     array = cam.squeeze(0).numpy()
-    return Image.fromarray((255 * colormaps["jet"](array)[..., :3]).astype("uint8"))
+    return Image.fromarray((255 * colormaps["viridis"](array)[..., :3]).astype("uint8"))
 
 
 def image_bytes(image):
@@ -285,6 +285,7 @@ def compute_result(
     overlay_image = overlay_mask(
         model_input,
         to_pil_image(cam, mode="F"),
+        colormap="viridis",
         alpha=0.5,
     )
     file_stem = method_name.lower()
@@ -345,6 +346,10 @@ def render_comparison(selected_image):
         file_name=result["overlay_filename"],
         mime="image/png",
         width="stretch",
+    )
+    st.caption(
+        "Yellow is strongest and dark purple is weakest. Colors are relative to this map, not probabilities or an object "
+        "mask. [How to read a heatmap](https://docs.fgfm.dev/torch-cam/#how-to-read-a-heatmap)"
     )
 
 
@@ -599,7 +604,8 @@ def vlm_page():
     cam = current_map["cam"]
     st.caption(f"{result['method']} · raw next-token probability {current_map['probability']:.1%}")
     st.caption(
-        "Image influence given the preceding caption tokens. Colors are relative, not probabilities or an object mask."
+        "Image influence given the preceding caption tokens. Yellow is strongest and dark purple is weakest. "
+        "Colors are relative, not probabilities or an object mask."
     )
     if not cam.any():
         st.info("The model has no positive visual attribution for this token. Try another caption token.")
@@ -611,7 +617,7 @@ def vlm_page():
         (
             result["input_image"],
             colorize_cam(cam),
-            overlay_mask(result["input_image"], to_pil_image(cam, mode="F"), alpha=0.5),
+            overlay_mask(result["input_image"], to_pil_image(cam, mode="F"), colormap="viridis", alpha=0.5),
         ),
         strict=True,
     ):
@@ -630,6 +636,7 @@ def main():
     st.html("<style>.st-key-raw-cam img { image-rendering: pixelated; }</style>")
     st.title("TorchCAM Explorer")
     st.caption("Explore what supports a model's output: image regions, visual tokens, or text tokens.")
+    st.caption("Do not enter sensitive or personal data, such as patient images. This app may run on a public server.")
     # Keep editable controls alive while their tab is not rendered; uploaders cannot be assigned through session state.
     for key in tuple(st.session_state):
         if key.startswith(("image-", "target-layers-", "decision-", "ticket-")) or key in {"vlm-model", "vlm-token"}:

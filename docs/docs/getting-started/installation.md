@@ -41,19 +41,19 @@ print(importlib.metadata.version("torchcam"))
 
 Create a virtual environment with your preferred Python version (3.11 or higher is required to use TorchCAM):
 ```bash
-$ uv venv --python 3.11
+uv venv --python 3.11
 ```
 
 === "Stable"
 
     ```bash
-    $ uv pip install torchcam
+    uv pip install torchcam
     ```
 
 === "Latest"
 
     ```bash
-    $ uv pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"
+    uv pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"
     ```
 
 
@@ -64,25 +64,25 @@ You'll need [Python](https://www.python.org/downloads/) 3.11 or higher, and a pa
 === "Stable"
 
     ```bash
-    $ uv pip install --system torchcam
+    uv pip install --system torchcam
     ```
 
 === "Latest"
 
     ```bash
-    $ uv pip install --system "torchcam @ git+https://github.com/frgfm/torch-cam.git"
+    uv pip install --system "torchcam @ git+https://github.com/frgfm/torch-cam.git"
     ```
 
 === "Stable (pip)"
 
     ```bash
-    $ pip install torchcam
+    pip install torchcam
     ```
 
 === "Latest (pip)"
 
     ```bash
-    $ pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"
+    pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"
     ```
 
 !!! info
