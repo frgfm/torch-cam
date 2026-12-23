@@ -26,6 +26,10 @@ repos:
     hooks:
       - id: conventional-pre-commit
         stages: [commit-msg]
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.9.2
+    hooks:
+      - id: nbstripout
   - repo: https://github.com/abravalheri/validate-pyproject
     rev: v0.24.1
     hooks:
