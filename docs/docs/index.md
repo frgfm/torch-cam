@@ -21,7 +21,7 @@ This project is meant for:
 ## Installation
 
 To try TorchCAM without installing it, open the [demo](https://huggingface.co/spaces/frgfm/torch-cam) or the
-[quicktour notebook in Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/quicktour.ipynb).
+[quicktour notebook in Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/quicktour.ipynb).
 
 Otherwise, create and activate a virtual environment, then install TorchCAM. The examples also need torchvision:
 

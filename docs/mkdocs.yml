@@ -93,6 +93,11 @@ plugins:
       Notes:
         - notes/changelog.md
   # termynal:
+  mkdocs-jupyter:
+    include: [notebooks/*.ipynb]
+    # CI runs the notebooks and fails on errors; local builds skip this for speed.
+    execute: !ENV [EXECUTE_NOTEBOOKS, false]
+    allow_errors: false
   mkdocstrings:
     handlers:
       python:
@@ -135,6 +140,9 @@ plugins:
           separate_signature: true
           signature_crossrefs: true
           unwrap_annotated: true
+
+# notebooks/README.md is for GitHub readers
+exclude_docs: notebooks/README.md
 
 # Extensions
 markdown_extensions:
@@ -182,12 +190,17 @@ nav:
   - Home: index.md
   - Getting started:
     - getting-started/installation.md
-    - getting-started/notebooks.md
     - Debug one prediction: getting-started/debug-prediction.md
     - Inspect validation examples: getting-started/validation-evidence.md
     - Text decision models: getting-started/text-decisions.md
     - getting-started/advanced-usage.md
     - getting-started/troubleshooting.md
+  - Notebooks:
+    - Overview: getting-started/notebooks.md
+    - Quicktour: notebooks/quicktour.ipynb
+    - Debug a prediction: notebooks/debug_prediction.ipynb
+    - Vision Transformers: notebooks/vision_transformers.ipynb
+    - Performance benchmark: notebooks/performance_benchmark.ipynb
   - Package Reference:
     - Prediction explanations: reference/explain.md
     - Interpretability methods: reference/methods.md

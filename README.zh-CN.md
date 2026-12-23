@@ -38,7 +38,7 @@
   <a href="https://huggingface.co/spaces/frgfm/torch-cam">
     <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Spaces-blue" alt="Hugging Face Spaces">
   </a>
-  <a href="https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/quicktour.ipynb">
+  <a href="https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/quicktour.ipynb">
     <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="在 Colab 中打开">
   </a>
 </p>
@@ -236,7 +236,7 @@ CAM 方法旨在通过指出对模型输出影响最大的因素来提高模型�
 - [置信度提升（Increase in Confidence）](https://docs.fgfm.dev/torch-cam/reference/metrics/#torchcam.metrics.ClassificationMetric)（越高越好）：使用 CAM 对输入施加掩码后，原始预测类别的概率提高的样本比例。
 - [平均下降（Average Drop）](https://docs.fgfm.dev/torch-cam/reference/metrics/#torchcam.metrics.ClassificationMetric)（越低越好）：施加掩码后，该类别概率相对下降幅度的均值；概率提高时下降幅度记为零。
 
-下表保留的是使用早期指标及 CAM 实现得到的 **2025 年 10 月历史结果**，尚未使用当前实现重新验证。ResNet-18 的 LayerCAM 行已根据记录的 CSV 和[原始评测笔记本](https://github.com/frgfm/notebooks/blob/main/torch-cam/performance_benchmark.ipynb)修正。
+下表保留的是使用早期指标及 CAM 实现得到的 **2025 年 10 月历史结果**，尚未使用当前实现重新验证。ResNet-18 的 LayerCAM 行已根据记录的 CSV 和[原始评测笔记本](https://github.com/frgfm/notebooks/blob/556a1f6d00da759e80b544072c01434df910a50d/torch-cam/performance_benchmark.ipynb)修正。
 
 | CAM 方法 | 架构 | 平均下降（↓） | 置信度提升（↑） |
 | -------- | ---- | ------------- | ---------------- |
@@ -298,17 +298,17 @@ python scripts/eval_latency.py SmoothGradCAMpp
 
 ### 示例笔记本
 
-以下笔记本托管在 [frgfm/notebooks](https://github.com/frgfm/notebooks/tree/main/torch-cam)，可直接在 Colab 中运行：
+可以在文档中查看各笔记本及其运行结果，也可以在 Colab 中运行。
 
-每个笔记本都包含环境配置单元格，固定使用包含 TorchCAM 0.5.0 发布后修复的开发版本。请先运行这些单元格，以使用笔记本对应的实现。
+前四个笔记本位于本仓库，会安装当前的 `main` 分支。其余三个托管在 [frgfm/notebooks](https://github.com/frgfm/notebooks/tree/main/torch-cam)，并固定使用特定的 TorchCAM 提交。
 
 | 笔记本 | 使用场景 | 运行 |
 |:-------|:---------|:-----|
-| [快速入门](https://github.com/frgfm/notebooks/blob/main/torch-cam/quicktour.ipynb) | 提取 CAM、叠加热力图并融合多个层的激活图 | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/quicktour.ipynb) |
-| [调试单个预测](https://github.com/frgfm/notebooks/blob/main/torch-cam/debug_prediction.ipynb) | 比较预测类别与预期类别，并保存解释证据文件 | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/debug_prediction.ipynb) |
-| [Vision Transformer](https://github.com/frgfm/notebooks/blob/main/torch-cam/vision_transformers.ipynb) | 使用 LeGrad 和基于 token 的 GradCAM 解释 torchvision ViT | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/vision_transformers.ipynb) |
+| [快速入门](https://docs.fgfm.dev/torch-cam/notebooks/quicktour/) | 提取 CAM、叠加热力图并融合多个层的激活图 | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/quicktour.ipynb) |
+| [调试单个预测](https://docs.fgfm.dev/torch-cam/notebooks/debug_prediction/) | 比较预测类别与预期类别，并保存解释证据文件 | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/debug_prediction.ipynb) |
+| [Vision Transformer](https://docs.fgfm.dev/torch-cam/notebooks/vision_transformers/) | 使用 LeGrad 和基于 token 的 GradCAM 解释 torchvision ViT | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/vision_transformers.ipynb) |
+| [效果评测](https://docs.fgfm.dev/torch-cam/notebooks/performance_benchmark/) | 指定基线，评估置信度指标和删除/插入忠实度指标 | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/performance_benchmark.ipynb) |
 | [延迟评测](https://github.com/frgfm/notebooks/blob/main/torch-cam/latency_benchmark.ipynb) | 在自己的硬件上测量 CAM 提取延迟和端到端延迟 | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/latency_benchmark.ipynb) |
-| [效果评测](https://github.com/frgfm/notebooks/blob/main/torch-cam/performance_benchmark.ipynb) | 指定基线，评估置信度指标和删除/插入忠实度指标 | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/performance_benchmark.ipynb) |
 | [验证集审查](https://github.com/frgfm/notebooks/blob/main/torch-cam/validation_audit.ipynb) | 检查一组固定的失败样本和成功对照样本，并保存报告 | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/validation_audit.ipynb) |
 | [捷径诊断与修复](https://github.com/frgfm/notebooks/blob/main/torch-cam/shortcut_repair.ipynb) | 训练一个依赖捷径特征的模型，并检验 CAM 引导训练能否修复它 | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/shortcut_repair.ipynb) |
 
