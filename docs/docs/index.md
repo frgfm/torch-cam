@@ -20,10 +20,13 @@ This project is meant for:
 
 ## Installation
 
-Create and activate a virtual environment and then install TorchCAM:
+To try TorchCAM without installing it, open the [demo](https://huggingface.co/spaces/frgfm/torch-cam) or the
+[quicktour notebook in Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/quicktour.ipynb).
+
+Otherwise, create and activate a virtual environment, then install TorchCAM. The examples also need torchvision:
 
 ```shell
-pip install torchcam
+pip install torchcam torchvision
 ```
 
 Check out the [installation guide](getting-started/installation.md) for more options.
@@ -32,15 +35,17 @@ Having issues with gradients, hooks, or layer selection? See the [troubleshootin
 
 ## Quick start
 
-To explain one prediction and save the evidence, see [Debug one prediction](getting-started/debug-prediction.md). For full control, use a CAM extractor directly. Get an image and a model:
+Run the next three code blocks in order. A CPU is enough. The first run downloads the ResNet-18 weights (about 45 MB).
+
+Get an image and a model:
 
 --8<-- "README.md:quickstart-input"
 
-Compute the class activation map:
+Compute the class activation map (CAM), a grid that scores how strongly each image region is linked to a class:
 
 --8<-- "README.md:quickstart-cam"
 
-`class_idx` (the first argument) is the index in the model's output logits of the class to explain; `argmax` picks the top prediction, but any class index works. The call returns one activation map per target layer. See [Advanced usage](getting-started/advanced-usage.md) for batches, custom models and method selection.
+`class_idx` (the first argument) is the index of the class to explain in the model's logits, its raw scores before softmax. `argmax` picks the top prediction. To explain another class, look up its index by name, for example `weights.meta["categories"].index("tabby")`. The call returns one activation map per target layer. See [Advanced usage](getting-started/advanced-usage.md) for batches, custom models and method selection.
 
 ![TorchCAM extraction flow from model input and target-layer hooks to a class activation map.](img/cam-extraction-flow.svg)
 
@@ -48,7 +53,11 @@ Display it:
 
 --8<-- "README.md:quickstart-overlay"
 
-![The heatmap overlaid on a border collie photo: red over the dog's face and chest, fading through yellow and green to blue in the background.](https://github.com/frgfm/torch-cam/releases/download/v0.1.2/overlayed_heatmap.png)
+![Two views of one LayerCAM result for a Samoyed photo. Left: the raw 7 by 7 map with a color scale from 0 to 1, strongest at row 2, column 2, in the upper left. Right: the map over the photo, with yellow on the dog's face.](img/heatmap.jpg)
+
+## How to read a heatmap
+
+--8<-- "README.md:heatmap-guide"
 
 ## Text decisions
 
@@ -76,6 +85,7 @@ Laya integration. Install the development version from source until the next rel
 
 ## Next steps
 
+* [Debug one prediction](getting-started/debug-prediction.md) — compare the predicted and expected classes, and save the evidence.
 * [Advanced usage](getting-started/advanced-usage.md) — supported model and task boundaries, choosing the target layer, batched inputs, ViT/3D, and picking a method.
 * [Troubleshooting](getting-started/troubleshooting.md) — fixes for the `requires grad` error, `NaN`/blank maps, and hook issues.
 
