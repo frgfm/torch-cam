@@ -86,7 +86,7 @@ Then run the next three code blocks in order. A CPU is enough. The first run dow
 <!-- --8<-- [start:quickstart-input] -->
 ```python
 from urllib.request import urlretrieve
-from torchvision.io import decode_image
+from torchvision.io import decode_image, read_file
 from torchvision.models import get_model, get_model_weights
 
 # Get a model and an image
@@ -94,7 +94,7 @@ weights = get_model_weights("resnet18").DEFAULT
 model = get_model("resnet18", weights=weights).eval()
 preprocess = weights.transforms()
 urlretrieve("https://github.com/pytorch/hub/raw/master/images/dog.jpg", "dog.jpg")
-img = decode_image("dog.jpg")
+img = decode_image(read_file("dog.jpg"))
 
 input_tensor = preprocess(img)
 ```
@@ -103,17 +103,18 @@ input_tensor = preprocess(img)
 Compute the class activation map (CAM), a grid that scores how strongly each image region is linked to a class:
 
 <!-- --8<-- [start:quickstart-cam] -->
-```python hl_lines="3 6"
+```python hl_lines="3 7"
 from torchcam.methods import LayerCAM
 
 with LayerCAM(model) as cam_extractor:
   out = model(input_tensor.unsqueeze(0))
-  # Retrieve the CAM by passing the class index and the model output
-  activation_map = cam_extractor(out.squeeze(0).argmax().item(), out)
+  # Explain the top prediction
+  class_idx = out.argmax().item()
+  activation_map = cam_extractor(class_idx, out)
 ```
 <!-- --8<-- [end:quickstart-cam] -->
 
-Here `class_idx` (the first argument) is the index of the class to explain in the model's logits, its raw scores before softmax. `out.squeeze(0).argmax().item()` picks the top prediction. To explain another class, look up its index by name, for example `weights.meta["categories"].index("tabby")`. The extractor returns one activation map per target layer.
+Here `class_idx` is the index of the class to explain in the model's logits, its raw scores before softmax. `argmax` picks the top prediction. To explain another class, set `class_idx` by name, for example `weights.meta["categories"].index("tabby")`. The extractor returns one activation map per target layer.
 
 Show the raw map and overlay it on the image:
 
@@ -158,12 +159,14 @@ plt.show()
 You can also read the result as text:
 
 ```python
-class_idx = out.argmax().item()
 rows, cols = cam.shape
 row, col = divmod(cam.argmax().item(), cols)
 print(f"{weights.meta['categories'][class_idx]}: {out.softmax(-1)[0, class_idx]:.1%}")
-print(f"Strongest cell: row {row + 1} of {rows}, column {col + 1} of {cols}, from the top left")
-print(f"Cells above half of the maximum: {(cam > 0.5).float().mean():.0%}")
+if cam.any():
+    print(f"Strongest cell: row {row + 1} of {rows}, column {col + 1} of {cols}, from the top left")
+    print(f"Cells above half of the maximum: {(cam > 0.5).float().mean():.0%}")
+else:
+    print("Blank map: no region stands out")
 ```
 
 **What a heatmap does not prove:** it shows where a method links the image to a class score. It does not prove that the model is right, that the region caused the decision, or that the model is safe to use. Do not use it alone for a medical or other high-stakes decision.

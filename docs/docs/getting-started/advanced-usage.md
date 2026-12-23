@@ -98,7 +98,7 @@ with LayerCAM(model, ["layer2", "layer3", "layer4"]) as cam_extractor:
 With multiple maps of different shapes, fusion uses the shape of the input map with the most spatial locations by
 default and interpolates the other maps to match. A custom `target_shape` that matches none of the maps warns that
 every map will be interpolated; downsampling also warns because it can remove detail. A single map cannot be resized
-through `fuse_cams`; use `torch.nn.functional.interpolate` to resize one map or choose another interpolation
+through `fuse_cams` (0.5.0 ignores `target_shape` instead of raising an error); use `torch.nn.functional.interpolate` to resize one map or choose another interpolation
 mode. Two-dimensional maps use bilinear interpolation and three-dimensional maps use trilinear interpolation, both
 with `align_corners=False`.
 

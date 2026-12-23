@@ -83,7 +83,7 @@ cam_extractor = LayerCAM(model)
 配置好 CAM 提取器后，只需像往常一样使用模型对数据进行推理。如果需要其他信息，提取器会自动获取。
 
 ```python
-from torchvision.io import decode_image
+from torchvision.io import decode_image, read_file
 from torchvision.models import get_model, get_model_weights
 from torchcam.methods import LayerCAM
 
@@ -91,7 +91,7 @@ from torchcam.methods import LayerCAM
 weights = get_model_weights("resnet18").DEFAULT
 model = get_model("resnet18", weights=weights).eval()
 preprocess = weights.transforms()
-img = decode_image("path/to/your/image.jpg")
+img = decode_image(read_file("path/to/your/image.jpg"))
 
 input_tensor = preprocess(img)
 
@@ -146,7 +146,7 @@ plt.imshow(result); plt.axis('off'); plt.tight_layout(); plt.show()
 可以通过 [PyPI](https://pypi.org/project/torchcam/) 安装最新的稳定版本：
 
 ```shell
-pip install torchcam
+pip install torchcam torchvision
 ```
 
 0.5.0 版本要求 PyTorch 2.4.1 或更高版本（`torch>=2.4.1,<3`）和 Pillow 9.3 或更高版本。

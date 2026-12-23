@@ -45,7 +45,7 @@ Compute the class activation map (CAM), a grid that scores how strongly each ima
 
 --8<-- "README.md:quickstart-cam"
 
-`class_idx` (the first argument) is the index of the class to explain in the model's logits, its raw scores before softmax. `argmax` picks the top prediction. To explain another class, look up its index by name, for example `weights.meta["categories"].index("tabby")`. The call returns one activation map per target layer. See [Advanced usage](getting-started/advanced-usage.md) for batches, custom models and method selection.
+`class_idx` is the index of the class to explain in the model's logits, its raw scores before softmax. `argmax` picks the top prediction. To explain another class, set `class_idx` by name, for example `weights.meta["categories"].index("tabby")`. The call returns one activation map per target layer. See [Advanced usage](getting-started/advanced-usage.md) for batches, custom models and method selection.
 
 ![TorchCAM extraction flow from model input and target-layer hooks to a class activation map.](img/cam-extraction-flow.svg)
 
