@@ -113,6 +113,8 @@ with GradCAM(model, "layer4") as cam_extractor:
 
 ### Evaluate an existing CAM
 
+Not in 0.5.0; [install from source](../getting-started/installation.md).
+
 Use `evaluate()` to score an already-computed map without calling the extractor or fusing maps again. Keep the extractor open, as with `update()`; calling either method after its context closes raises `RuntimeError`. Evaluation reuses the metric's score transforms, baseline, steps, and scoring batch size. Supply the same class index or callable target used to compute the map. If you omit both, evaluation selects each input's original top prediction once and keeps that target throughout both curves. TorchCAM cannot infer the target from the map.
 
 ```python

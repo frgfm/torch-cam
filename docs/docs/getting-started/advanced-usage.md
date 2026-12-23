@@ -19,8 +19,8 @@ embedding layer. The integration path depends on what your model accepts and ret
 | timm or Hugging Face CNN | Native (timm) or logits wrapper (Hugging Face) | See [timm and Hugging Face models](#timm-and-hugging-face-models). |
 | Other ViT or Swin classifier | Adapter required | Set `target_layer` and reshape tokens with `reshape_transform`; `LeGrad` only supports the contract below. |
 | Detection, segmentation, embedding, or other output | Native with `targets` | Define a scalar target; gradient methods require it to remain differentiable. |
-| Multimodal language model | State adapter with `TAM` | Final language-model image/text states, context token IDs, and a linear vocabulary head. |
-| Text decision classifier | Native with [`TokenIG`](text-decisions.md) | Differentiable class scores and an input embedding module; optional output selector and token mask. |
+| Multimodal language model | State adapter with `TAM` (not in 0.5.0) | Final language-model image/text states, context token IDs, and a linear vocabulary head. |
+| Text decision classifier | Native with [`TokenIG`](text-decisions.md) (not in 0.5.0) | Differentiable class scores and an input embedding module; optional output selector and token mask. |
 
 ## Use your own model
 
@@ -416,9 +416,9 @@ extra spatial dimension). Note that `overlay_mask` works on 2D PIL images, so ov
 | Method                      | Needs gradients | Relative cost            | Notes |
 | --------------------------- | --------------- | ------------------------ | ----- |
 | `CAM`                       | no              | cheapest                 | needs global pooling + a **single** `nn.Linear` head (e.g. ResNet); fails on multi-FC heads like VGG |
-| `EigenCAM`                  | no              | one SVD per sample and layer | class-independent principal-component map; no classifier head required |
+| `EigenCAM`                  | no              | one SVD per sample and layer | not in 0.5.0; class-independent principal-component map; no classifier head required |
 | `GradCAM`                   | yes             | one backward pass        | robust default for most CNNs |
-| `LayerCAM`                  | yes             | one backward pass        | best localization in our benchmark; ideal when fusing layers |
+| `LayerCAM`                  | yes             | one backward pass        | lowest average drop in our historical benchmark; ideal when fusing layers |
 | `FinerCAM`                  | yes             | one backward pass        | contrastive fine-grained cues with `GradCAM`, `GradCAMpp`, or `LayerCAM` |
 | `LeGrad`                    | yes             | one gradient per selected layer | attention-gradient maps for supported torchvision-style ViTs |
 | `RefineCAM`                 | depends on base | base method + cheap fusion | high-resolution fusion across at least two layers; defaults to `GradCAMpp` |
@@ -462,6 +462,8 @@ native prefix replay, and compare masking high- and low-ranked regions for sever
 Gradient sensitivity alone does not establish causal relevance. Quantized inference engines may not expose gradients.
 
 ### Gradient-free TAM
+
+`TAM` is not in 0.5.0; [install from source](installation.md).
 
 [`TAM`](../reference/methods.md#torchcam.methods.TAM) explains which image regions activate a selected vocabulary token.
 It uses final **language-model** states, rather than the vision encoder's features, and requires no gradients,

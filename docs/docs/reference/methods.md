@@ -13,7 +13,8 @@ With TorchCAM, the target layer is selected when you create your CAM extractor. 
 
 ## Activation-based methods
 
-Methods related to activation-based class activation maps.
+Methods related to activation-based class activation maps. `EigenCAM` is not in 0.5.0;
+[install from source](../getting-started/installation.md) to use it.
 
 ::: torchcam.methods
     options:
@@ -49,6 +50,8 @@ Methods related to gradient-based class activation maps.
 
 ## Entropy-gradient maps for VLMs
 
+Not in 0.5.0; [install from source](../getting-started/installation.md).
+
 [`EntropyGradient`](#torchcam.methods.EntropyGradient) implements the [paper's](https://arxiv.org/abs/2604.08456)
 map primitive: next-token Shannon entropy, its gradient with respect to projected visual input embeddings,
 then the channel L2 norm. Bright patches indicate sensitivity of uncertainty, not support for a generated word.
@@ -80,6 +83,8 @@ The caller owns model extraction and spatial layout; no automatic VLM adapter or
 
 ## Input-token attribution for text decisions
 
+Not in 0.5.0; [install from source](../getting-started/installation.md).
+
 `TokenIG` runs embedding Integrated Gradients for each selected classifier score. It returns signed token
 contributions and uncalibrated model scores, with completeness and refinement checks.
 `TokenAblation` instead measures single-token replacement effects using only forwards; effects need not add up.
@@ -110,6 +115,8 @@ See [Text decision models](../getting-started/text-decisions.md) for examples an
         members: []
 
 ## Visual token activation maps
+
+Not in 0.5.0; [install from source](../getting-started/installation.md).
 
 Visual explanations for selected vocabulary tokens in multimodal language models. TAM consumes final language-model
 states and a linear vocabulary head directly; it does not use the class CAM hook API.
