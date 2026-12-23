@@ -6,7 +6,7 @@ classifiers, VLMs and decision models into lazily rendered tabs. The deployed de
 [HuggingFace Spaces](https://huggingface.co/spaces/frgfm/torch-cam) 🤗
 
 <p align="center">
-    <img src="https://github.com/frgfm/torch-cam/releases/download/v0.3.1/example.png" alt="CAM visualization" width="70%">
+    <img src="img/example.jpg" alt="A border collie photo beside nine CAM heatmap overlays of it: CAM, GradCAM, GradCAMpp, SmoothGradCAMpp, ScoreCAM, SSCAM, ISCAM, XGradCAM and LayerCAM. Every method is strongest over the dog; SSCAM spreads widest." width="70%">
 </p>
 <p align="center">
     <em>Source: image from <a href="https://www.woopets.fr/assets/races/000/066/big-portrait/border-collie.jpg">woopets</a> (activation maps created with a pretrained <a href="https://pytorch.org/vision/stable/models.html#torchvision.models.resnet18">Resnet-18</a>)</em>
@@ -48,7 +48,7 @@ Display it:
 
 --8<-- "README.md:quickstart-overlay"
 
-![overlayed_heatmap](https://github.com/frgfm/torch-cam/releases/download/v0.1.2/overlayed_heatmap.png)
+![The heatmap overlaid on a border collie photo: red over the dog's face and chest, fading through yellow and green to blue in the background.](https://github.com/frgfm/torch-cam/releases/download/v0.1.2/overlayed_heatmap.png)
 
 ## Text decisions
 
@@ -67,7 +67,7 @@ Laya integration. Install the development version from source until the next rel
    * Grad-CAM from ["Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization"](https://arxiv.org/pdf/1610.02391.pdf)
    * Grad-CAM++ from ["Grad-CAM++: Improved Visual Explanations for Deep Convolutional Networks"](https://arxiv.org/pdf/1710.11063.pdf)
    * Smooth Grad-CAM++ from ["Smooth Grad-CAM++: An Enhanced Inference Level Visualization Technique for Deep Convolutional Neural Network Models"](https://arxiv.org/pdf/1908.01224.pdf)
-   * Eigen-CAM from ["Eigen-CAM: Class Activation Map using Principal Components"](https://arxiv.org/abs/2008.00299) (class-independent)
+   * Eigen-CAM (not in 0.5.0) from ["Eigen-CAM: Class Activation Map using Principal Components"](https://arxiv.org/abs/2008.00299) (class-independent)
    * X-Grad-CAM from ["Axiom-based Grad-CAM: Towards Accurate Visualization and Explanation of CNNs"](https://arxiv.org/pdf/2008.02312.pdf)
    * Layer-CAM from ["LayerCAM: Exploring Hierarchical Class Activation Maps for Localization"](http://mmcheng.net/mftp/Papers/21TIP_LayerCAM.pdf)
    * Finer-CAM from ["Finer-CAM: Spotting the Difference Reveals Finer Details for Visual Explanation"](https://arxiv.org/abs/2501.11309)

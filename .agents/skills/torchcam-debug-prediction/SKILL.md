@@ -1,7 +1,7 @@
 ---
 name: torchcam-debug-prediction
 description: Debug one surprising 2D image-classification prediction in an existing PyTorch repository with TorchCAM. Use when an owner asks for predicted-versus-expected CAM evidence, a saved explanation bundle, GradCAM on a CNN, or LeGrad on a supported Vision Transformer. Reuse the repository's trusted model loader, checkpoint, class mapping, and preprocessing instead of inventing replacements.
-compatibility: Requires local Python execution, PyTorch, Pillow, and a post-0.5.0 TorchCAM revision with model-view bundle saving.
+compatibility: Requires local Python execution, PyTorch, Pillow, and TorchCAM 0.5.0 or later. Saving the model input and context needs a revision after 0.5.0.
 metadata:
   author: frgfm
   version: "1.0"
@@ -50,6 +50,8 @@ result = explain(
 )
 bundle = result.save("torchcam-explanation", image=model_image, alpha=0.5, context=run_context)
 ```
+
+On TorchCAM 0.5.0 (`importlib.metadata.version("torchcam")`), omit `context`: `save` raises `TypeError` on it. That release also does not save `input_image`. Still pass `model_image`, and give the context IDs in your report instead. Do not upgrade the owner's environment to work around this.
 
 For a ViT, also pass `method=LeGrad` and the explicit blocks. Use a new output directory; `save` refuses to overwrite an existing one.
 

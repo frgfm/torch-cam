@@ -16,7 +16,7 @@
   <a href="https://github.com/astral-sh/ty">
     <img src="https://img.shields.io/badge/Typecheck-Ty-261230?style=flat-square&logo=astral&logoColor=white" alt="ty">
   </a>
-  <a href="https://www.codacy.com/gh/frgfm/torch-cam/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=frgfm/torch-cam&amp;utm_campaign=Badge_Grade"><img src="https://app.codacy.com/project/badge/Grade/87eaeec3e15442188f96c36bace5faf4"/></a>
+  <a href="https://www.codacy.com/gh/frgfm/torch-cam/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=frgfm/torch-cam&amp;utm_campaign=Badge_Grade"><img src="https://app.codacy.com/project/badge/Grade/87eaeec3e15442188f96c36bace5faf4" alt="Codacy code quality grade"/></a>
   <a href="https://codecov.io/gh/frgfm/torch-cam">
     <img src="https://img.shields.io/codecov/c/github/frgfm/torch-cam.svg?logo=codecov&style=flat-square&label=Coverage" alt="Test coverage percentage">
   </a>
@@ -50,8 +50,7 @@ Explain PyTorch decisions: activation maps for image classifiers, detectors, seg
 Debugging one surprising classifier result? Use the [predicted-versus-expected agent workflow](https://docs.fgfm.dev/torch-cam/getting-started/debug-prediction/), install the [portable skill](https://github.com/frgfm/torch-cam/blob/main/.agents/skills/torchcam-debug-prediction/SKILL.md) in your coding agent with `npx skills add frgfm/torch-cam`, or start from [`llms.txt`](https://docs.fgfm.dev/torch-cam/llms.txt).
 
 <p align="center">
-    <a alt="cam_examples">
-        <img src="https://github.com/frgfm/torch-cam/releases/download/v0.3.1/example.png" /></a>
+    <img src="https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example.jpg" alt="A border collie photo beside nine CAM heatmap overlays of it: CAM, GradCAM, GradCAMpp, SmoothGradCAMpp, ScoreCAM, SSCAM, ISCAM, XGradCAM and LayerCAM. Every method is strongest over the dog; SSCAM spreads widest.">
 </p>
 <p align="center">
     <em>Source: image from <a href="https://www.woopets.fr/assets/races/000/066/big-portrait/border-collie.jpg">woopets</a> (activation maps created with a pretrained <a href="https://pytorch.org/vision/stable/models.html#torchvision.models.resnet18">Resnet-18</a>)</em>
@@ -60,13 +59,15 @@ Debugging one surprising classifier result? Use the [predicted-versus-expected a
 
 ## Why TorchCAM
 
-- **13 CAM methods plus VLM token maps**: from CAM and Grad-CAM to class-independent EigenCAM, LeGrad, RefineCAM and [TAM](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/#token-activation-maps-for-vlms).
+- **13 CAM methods plus VLM token maps**: from CAM and Grad-CAM to class-independent EigenCAM\*, LeGrad, RefineCAM and [TAM](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/#token-activation-maps-for-vlms)\*.
 - **CNNs and Vision Transformers**: automatic target-layer resolution for CNNs, LeGrad and reshape transforms for ViTs.
 - **Beyond classification**: explain [detections, segmentation masks and embeddings](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/#understanding-targets-and-the-call-signature) with the same extractors.
-- **Text decision models**: fast `TokenAblation` measures each token's effect; `TokenIG` provides embedding Integrated Gradients with numerical checks. Both return class-specific signed maps, including for Laya's decision architecture.
+- **Text decision models**: fast `TokenAblation`\* measures each token's effect; `TokenIG`\* provides embedding Integrated Gradients with numerical checks. Both return class-specific signed maps, including for Laya's decision architecture.
 - **Lean**: fully typed, with only 4 runtime dependencies (PyTorch, NumPy, Pillow, Matplotlib).
 - **Measurable**: built-in faithfulness metrics (average drop, increase in confidence, deletion/insertion).
 - **Agent-ready**: `explain()` saves a manifest-backed evidence bundle that humans and coding agents can verify.
+
+\* Not in the stable 0.5.0 release: install the [latest version](#latest-version).
 
 ## Quick Tour
 
@@ -186,7 +187,7 @@ import matplotlib.pyplot as plt
 plt.imshow(activation_map[0].squeeze(0).numpy()); plt.axis('off'); plt.tight_layout(); plt.show()
 ```
 
-![raw_heatmap](https://github.com/frgfm/torch-cam/releases/download/v0.1.2/raw_heatmap.png)
+![A 7 by 7 heatmap: brightest in the central column from the middle row down, and darkest at the edges.](https://github.com/frgfm/torch-cam/releases/download/v0.1.2/raw_heatmap.png)
 
 Or if you wish to overlay it on your input image:
 
@@ -207,7 +208,7 @@ plt.imshow(result); plt.axis('off'); plt.tight_layout(); plt.show()
 ```
 <!-- --8<-- [end:quickstart-overlay] -->
 
-![overlayed_heatmap](https://github.com/frgfm/torch-cam/releases/download/v0.1.2/overlayed_heatmap.png)
+![The heatmap overlaid on a border collie photo: red over the dog's face and chest, fading through yellow and green to blue in the background.](https://github.com/frgfm/torch-cam/releases/download/v0.1.2/overlayed_heatmap.png)
 
 > [!TIP]
 > Using your own (non-torchvision) model, a Vision Transformer, 3D/video data, or batched inputs? Read the [**Advanced usage guide**](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/) — it also covers how to choose the right `target_layer` and CAM method.
@@ -216,7 +217,7 @@ plt.imshow(result); plt.axis('off'); plt.tight_layout(); plt.show()
 
 ## Setup
 
-Python 3.11 or higher and [uv](https://docs.astral.sh/uv/)/[pip](https://pip.pypa.io/en/stable/installation/) are required to install TorchCAM. TorchCAM requires PyTorch 2.13 or higher within the 2.x series (`torch>=2.13,<3`), Pillow 13 or higher, and supports NumPy 1.26.4 and NumPy 2 (`numpy>=1.26.4,<3`). Use the matching torchvision release; PyTorch 2.13 pairs with torchvision 0.28. The PyTorch wheels at this floor support Apple Silicon on macOS 14 or later.
+Python 3.11 or higher and [uv](https://docs.astral.sh/uv/)/[pip](https://pip.pypa.io/en/stable/installation/) are required to install TorchCAM. Both versions below support NumPy 1.26.4 and NumPy 2 (`numpy>=1.26.4,<3`). Use the torchvision release that matches your PyTorch version. PyTorch publishes no Intel Mac wheels for the versions TorchCAM supports.
 
 ### Stable release
 
@@ -226,6 +227,8 @@ You can install the last stable release of the package using [pypi](https://pypi
 pip install torchcam
 ```
 
+Version 0.5.0 requires PyTorch 2.4.1 or higher (`torch>=2.4.1,<3`) and Pillow 9.3 or higher.
+
 ### Latest version
 
 Alternatively, if you wish to use the latest features of the project that haven't made their way to a release yet, you can install the package from source:
@@ -233,6 +236,8 @@ Alternatively, if you wish to use the latest features of the project that haven'
 ```shell
 pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"
 ```
+
+This version requires PyTorch 2.13 or higher (`torch>=2.13,<3`, paired with torchvision 0.28) and Pillow 13 or higher. On macOS, its PyTorch wheels need Apple Silicon and macOS 14 or later.
 
 
 ## CAM Zoo
@@ -255,8 +260,7 @@ This project is developed and maintained by [its author](#author), but the imple
 *Not sure which one to use? See [Choosing a CAM method](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/#choosing-a-cam-method).*
 
 <p align="center">
-    <a alt="wallaby_video_cam">
-        <img src="https://github.com/frgfm/torch-cam/releases/download/v0.2.0/video_example_wallaby.gif" /></a>
+    <img src="https://github.com/frgfm/torch-cam/releases/download/v0.2.0/video_example_wallaby.gif" alt="Animated video of a wallaby with a LayerCAM overlay on each frame.">
 </p>
 <p align="center">
     <em>Source: <a href="https://www.youtube.com/watch?v=hZJN5BzKfxk">YouTube video</a> (activation maps created by <a href="https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.LayerCAM">Layer-CAM</a> with a pretrained <a href="https://pytorch.org/vision/stable/models.html#torchvision.models.resnet18">ResNet-18</a>)</em>
@@ -304,7 +308,7 @@ high-ranked regions reduces subject-token confidence more than masking low-ranke
 fractions. Gemma is skipped on CPUs without BF16 acceleration. Trusted deployments run it.
 The deployed version is available on [Hugging Face Spaces](https://huggingface.co/spaces/frgfm/torch-cam).
 
-![torchcam_demo](https://github.com/frgfm/torch-cam/releases/download/v0.2.0/torchcam_demo.png)
+![An earlier version of the TorchCAM demo, showing an input photo, its raw CAM and the overlay side by side, with model and CAM settings in a sidebar.](https://github.com/frgfm/torch-cam/releases/download/v0.2.0/torchcam_demo.png)
 
 ### Visualization script
 
@@ -314,7 +318,7 @@ An example script is provided for you to benchmark the heatmaps produced by mult
 python scripts/cam_example.py --arch resnet18 --class-idx 232 --rows 2
 ```
 
-![gradcam_sample](https://github.com/frgfm/torch-cam/releases/download/v0.3.1/example.png)
+![A border collie photo beside nine CAM heatmap overlays of it: CAM, GradCAM, GradCAMpp, SmoothGradCAMpp, ScoreCAM, SSCAM, ISCAM, XGradCAM and LayerCAM. Every method is strongest over the dog; SSCAM spreads widest.](https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example.jpg)
 
 *All script arguments can be checked using `python scripts/cam_example.py --help`*
 

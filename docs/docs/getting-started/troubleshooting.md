@@ -158,8 +158,9 @@ which removes the hooks automatically on exit.
 
 ## `ImportError: cannot import name '...' from 'torchcam'`
 
-The symbol exists in a newer release than the one installed. Upgrade with `pip install -U torchcam`, or install
-the latest unreleased version from source (see the [installation guide](installation.md)).
+The symbol is newer than your installed version. Check the [installation guide](installation.md) for features that are
+not in the stable release: those need the Git install, which requires PyTorch 2.13 or higher. For any other symbol,
+upgrade with `pip install -U torchcam`.
 
 ## Still stuck?
 

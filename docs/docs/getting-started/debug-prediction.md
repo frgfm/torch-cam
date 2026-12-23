@@ -6,7 +6,7 @@ TorchCAM deliberately does not load models, checkpoints, labels, or preprocessin
 
 Run the [prediction debugging notebook](https://github.com/frgfm/notebooks/blob/main/torch-cam/debug_prediction.ipynb) ([Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/debug_prediction.ipynb)) to compare classes, visualize overlays, and inspect a saved evidence bundle.
 
-Model-view saving and `context` require a [source revision](installation.md) after 0.5.0. The notebook pins its own revision.
+On TorchCAM 0.5.0, call `result.save(directory, model_image)` without `context`: that release rejects the argument and does not save `input_image`. Both need the [Git install](installation.md). The notebook pins its own revision.
 
 ## CNN example
 
@@ -37,7 +37,7 @@ result = explain(
     class_names=class_names,
 )
 context = {"checkpoint_id": weights.url, "sample_id": "surprising.jpg"}
-result.save("torchcam-explanation", model_image, context=context)
+result.save("torchcam-explanation", model_image, context=context)  # omit context on 0.5.0
 ```
 
 The default method is [`GradCAM`][torchcam.methods.GradCAM]. If automatic target resolution is unsuitable for a custom CNN, pass the repository's feature layer, such as `target_layer="backbone.layer4"`.
