@@ -98,6 +98,8 @@ plugins:
     # CI runs the notebooks and fails on errors; local builds skip this for speed.
     execute: !ENV [EXECUTE_NOTEBOOKS, false]
     allow_errors: false
+    # The cache key ignores the library code, so cached results would hide regressions.
+    cache: false
   mkdocstrings:
     handlers:
       python:

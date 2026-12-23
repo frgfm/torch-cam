@@ -6,7 +6,7 @@ TorchCAM deliberately does not load models, checkpoints, labels, or preprocessin
 
 Run the [prediction debugging notebook](../notebooks/debug_prediction.ipynb) ([Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/debug_prediction.ipynb)) to compare classes, visualize overlays, and inspect a saved evidence bundle.
 
-On TorchCAM 0.5.0, call `result.save(directory, model_image)` without `context`: that release rejects the argument and does not save `input_image`. Both need the [Git install](installation.md). The notebook pins its own revision.
+On TorchCAM 0.5.0, call `result.save(directory, model_image)` without `context`: that release rejects the argument and does not save `input_image`. Both need the [Git install](installation.md). The notebook installs `main`, so it uses both.
 
 ## CNN example
 
