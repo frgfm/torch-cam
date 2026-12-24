@@ -97,6 +97,14 @@ serve-docs: ${DOCS_DIR}
 build-docs: ${DOCS_DIR}
 	DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run mkdocs build -f ${DOCS_DIR}/mkdocs.yml
 
+# Build command for Cloudflare Workers Builds, which starts from a clean checkout
+build-docs-cloudflare: ${DOCS_DIR}
+	uv venv --python 3.11
+	UV_TORCH_BACKEND=cpu $(MAKE) install-docs
+	UV_NO_SYNC=true EXECUTE_NOTEBOOKS=true $(MAKE) build-docs
+	# The 404 page links to /torch-cam/, the GitHub Pages path
+	echo '/torch-cam/* /:splat 302' > ${DOCS_DIR}/site/_redirects
+
 
 ########################################################
 # Demo

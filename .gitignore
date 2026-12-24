@@ -135,4 +135,5 @@ torchcam/version.py
 conda-dist/
 uv.lock
 docs/site
+.wrangler/
 mkdoc/site
