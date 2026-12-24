@@ -16,14 +16,17 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     let asset;
+    let markdown = false;
     if (url.pathname.endsWith("/") && prefersMarkdown(request.headers.get("Accept"))) {
       asset = await env.ASSETS.fetch(new Request(new URL("index.md", url), request));
+      markdown = asset.ok || asset.status === 304;
     }
     // Pages without a Markdown copy fall back to HTML.
-    if (!asset?.ok && asset?.status !== 304) asset = await env.ASSETS.fetch(request);
+    if (!markdown) asset = await env.ASSETS.fetch(request);
 
     const response = new Response(asset.body, asset);
     response.headers.append("Vary", "Accept");
+    if (markdown) response.headers.set("Content-Type", "text/markdown; charset=utf-8");
     return response;
   },
 };

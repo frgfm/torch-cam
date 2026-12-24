@@ -25,6 +25,7 @@ test("pages without a Markdown copy fall back to HTML", async () => {
   for (const [path, status, body] of [["/a/", 200, "markdown a"], ["/b/", 200, "html b"], ["/c/", 404, "missing"]]) {
     const request = new Request(`https://docs.test${path}`, { headers: { Accept: "text/markdown" } });
     const response = await worker.fetch(request, env);
+    assert.equal(response.headers.get("Content-Type") === "text/markdown; charset=utf-8", body === "markdown a");
     assert.deepEqual([response.status, await response.text(), response.headers.get("Vary")], [status, body, "Accept"]);
   }
 });
