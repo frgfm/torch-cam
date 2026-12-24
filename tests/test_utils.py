@@ -115,3 +115,14 @@ def test_overlay_mask_integer_mask_matches_float_mask():
     expected = utils.overlay_mask(img, float_mask, alpha=0.5)
 
     np.testing.assert_array_equal(np.asarray(actual), np.asarray(expected))
+
+
+def test_overlay_mask_binary_mask_matches_float_mask():
+    img = Image.fromarray(np.zeros((4, 4, 3), dtype=np.uint8))
+    binary_mask = Image.new("1", (4, 4), 1)
+    float_mask = Image.fromarray(np.ones((4, 4), dtype=np.float32))
+
+    actual = utils.overlay_mask(img, binary_mask, alpha=0.5)
+    expected = utils.overlay_mask(img, float_mask, alpha=0.5)
+
+    np.testing.assert_array_equal(np.asarray(actual), np.asarray(expected))
