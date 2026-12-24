@@ -1,4 +1,19 @@
-// Serves the Markdown copy of a page to clients that prefer it over HTML.
+// Serves the Markdown copy of a page to clients that prefer it over HTML, and answers agent searches.
+
+import { search } from "./search.mjs";
+
+const SEARCH_PATH = "/.well-known/search";
+
+// docs/overrides/main.html has the same entries for HTML pages.
+const searchFrontMatter = (origin) => `---
+agent:
+  instructions: "Search the TorchCAM documentation by sending keywords or a question in the q parameter. Results are Markdown."
+  endpoint: "${origin}${SEARCH_PATH}?q={query}"
+  method: "GET"
+  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
+---
+
+`;
 
 export function prefersMarkdown(accept) {
   const quality = new Map();
@@ -15,6 +30,8 @@ export function prefersMarkdown(accept) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === SEARCH_PATH) return search(request, url, env.ASSETS);
+
     let asset;
     let markdown = false;
     if (url.pathname.endsWith("/") && prefersMarkdown(request.headers.get("Accept"))) {
@@ -24,9 +41,13 @@ export default {
     // Pages without a Markdown copy fall back to HTML.
     if (!markdown) asset = await env.ASSETS.fetch(request);
 
-    const response = new Response(asset.body, asset);
+    const body = markdown && asset.body ? searchFrontMatter(url.origin) + (await asset.text()) : asset.body;
+    const response = new Response(body, asset);
     response.headers.append("Vary", "Accept");
-    if (markdown) response.headers.set("Content-Type", "text/markdown; charset=utf-8");
+    if (markdown) {
+      response.headers.set("Content-Type", "text/markdown; charset=utf-8");
+      response.headers.delete("Content-Length"); // The front matter changed it.
+    }
     return response;
   },
 };

@@ -11,3 +11,12 @@
 {% block header %}
   {{ super() | replace('role="dialog"', 'role="dialog" aria-label="' ~ lang.t("search") ~ '"') }}
 {% endblock %}
+
+{# Tells AI agents how to search the docs. docs/worker.mjs has the same entries for Markdown pages. #}
+{% block extrahead %}
+  {{ super() }}
+  <meta name="agent:instructions" content="Search the TorchCAM documentation by sending keywords or a question in the q parameter. Results are Markdown.">
+  <meta name="agent:endpoint" content="https://torchcam-docs.fgfm.workers.dev/.well-known/search?q={query}">
+  <meta name="agent:method" content="GET">
+  <meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">
+{% endblock %}
