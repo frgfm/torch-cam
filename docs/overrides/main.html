@@ -6,3 +6,8 @@
   <a href="{{ 'getting-started/installation/' | url }}">Choose an installation</a>
   or <a href="https://github.com/frgfm/torch-cam/releases/latest">view the latest release</a>.
 {% endblock %}
+
+{# The theme's search dialog has no accessible name. #}
+{% block header %}
+  {{ super() | replace('role="dialog"', 'role="dialog" aria-label="' ~ lang.t("search") ~ '"') }}
+{% endblock %}
