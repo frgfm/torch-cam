@@ -430,7 +430,7 @@ ViT and Swin spatial methods preserve channel-first targets and reshape token/ch
 <!-- --8<-- [start:notebooks] -->
 Read each notebook with its results in the documentation, or run it in Colab.
 
-The first four live in this repository and install the current `main` branch. The other three live in [frgfm/notebooks](https://github.com/frgfm/notebooks/tree/main/torch-cam) and pin a TorchCAM commit.
+They live in [`notebooks/`](https://github.com/frgfm/torch-cam/tree/main/notebooks) and install the current `main` branch.
 
 | Notebook | Use case | Run |
 |:---------|:---------|:----|
@@ -438,9 +438,9 @@ The first four live in this repository and install the current `main` branch. Th
 | [Debug a prediction](https://docs.fgfm.dev/torch-cam/notebooks/debug_prediction/) | Compare predicted and expected classes and save an evidence bundle | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/debug_prediction.ipynb) |
 | [Vision Transformers](https://docs.fgfm.dev/torch-cam/notebooks/vision_transformers/) | Explain a torchvision ViT with LeGrad and token-based GradCAM | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/vision_transformers.ipynb) |
 | [Performance benchmark](https://docs.fgfm.dev/torch-cam/notebooks/performance_benchmark/) | Evaluate confidence and deletion/insertion faithfulness with an explicit baseline | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/performance_benchmark.ipynb) |
-| [Latency benchmark](https://github.com/frgfm/notebooks/blob/main/torch-cam/latency_benchmark.ipynb) | Measure CAM extraction and end-to-end latency on your hardware | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/latency_benchmark.ipynb) |
-| [Validation audit](https://github.com/frgfm/notebooks/blob/main/torch-cam/validation_audit.ipynb) | Check a fixed set of failures and successful controls, and save a report | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/validation_audit.ipynb) |
-| [Shortcut diagnosis and repair](https://github.com/frgfm/notebooks/blob/main/torch-cam/shortcut_repair.ipynb) | Train a model that relies on a shortcut, then test whether CAM-guided training repairs it | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/shortcut_repair.ipynb) |
+| [Latency benchmark](https://docs.fgfm.dev/torch-cam/notebooks/latency_benchmark/) | Measure CAM extraction and end-to-end latency on your hardware | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/latency_benchmark.ipynb) |
+| [Validation audit](https://docs.fgfm.dev/torch-cam/notebooks/validation_audit/) | Check a fixed set of failures and successful controls, and save a report | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/validation_audit.ipynb) |
+| [Shortcut diagnosis and repair](https://docs.fgfm.dev/torch-cam/notebooks/shortcut_repair/) | Train a model that relies on a shortcut, then test whether CAM-guided training repairs it | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/shortcut_repair.ipynb) |
 <!-- --8<-- [end:notebooks] -->
 
 ## Author

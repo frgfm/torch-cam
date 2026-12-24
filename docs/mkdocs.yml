@@ -203,6 +203,9 @@ nav:
     - Debug a prediction: notebooks/debug_prediction.ipynb
     - Vision Transformers: notebooks/vision_transformers.ipynb
     - Performance benchmark: notebooks/performance_benchmark.ipynb
+    - Latency benchmark: notebooks/latency_benchmark.ipynb
+    - Validation audit: notebooks/validation_audit.ipynb
+    - Shortcut diagnosis and repair: notebooks/shortcut_repair.ipynb
   - Package Reference:
     - Prediction explanations: reference/explain.md
     - Interpretability methods: reference/methods.md
