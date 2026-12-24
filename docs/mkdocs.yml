@@ -1,6 +1,6 @@
 # Project information
 site_name: TorchCAM
-site_url: https://frgfm.github.io/torch-cam
+site_url: https://docs.fgfm.dev/torch-cam/
 site_description: Class activation maps for PyTorch vision models and input-token attribution for text decision classifiers.
 site_author: François-Guillaume Fernandez
 copyright: Copyright &copy; 2020-2026, François-Guillaume Fernandez
@@ -72,11 +72,12 @@ plugins:
     full_output: llms-full.txt
     autoclean: true
     markdown_description: >-
-      Start with [Debug one prediction with an AI agent](https://frgfm.github.io/torch-cam/getting-started/debug-prediction/)
+      Start with [Debug one prediction with an AI agent](https://docs.fgfm.dev/torch-cam/getting-started/debug-prediction/)
       and the canonical [portable TorchCAM skill](https://github.com/frgfm/torch-cam/blob/main/.agents/skills/torchcam-debug-prediction/SKILL.md).
       The skill carries execution instructions; this file is a discovery aid.
     sections:
       Getting started:
+        - index.md
         - getting-started/installation.md
         - getting-started/notebooks.md
         - getting-started/debug-prediction.md

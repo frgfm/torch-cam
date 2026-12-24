@@ -28,6 +28,10 @@ jobs:
           make build-docs
       - name: Documentation sanity check
         run: test -e docs/site/index.html || exit
+      - name: Test the Cloudflare Worker
+        run: node --test docs/worker.test.mjs
+      - name: Redirect the old GitHub Pages address to docs.fgfm.dev
+        run: python .github/redirect_pages.py docs/site
       - name: Upload documentation artifact
         if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
@@ -45,6 +49,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
+      - name: Wait for the Cloudflare deployment
+        run: curl -sSf -o /dev/null --retry 40 --retry-delay 15 --retry-all-errors https://docs.fgfm.dev/torch-cam/
       - name: Configure GitHub Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Deploy to GitHub Pages

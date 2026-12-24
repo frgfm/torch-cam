@@ -97,6 +97,17 @@ serve-docs: ${DOCS_DIR}
 build-docs: ${DOCS_DIR}
 	DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run mkdocs build -f ${DOCS_DIR}/mkdocs.yml
 
+# Build command for Cloudflare Workers Builds, which starts from a clean checkout
+build-docs-cloudflare: ${DOCS_DIR}
+	uv venv --python 3.11
+	UV_TORCH_BACKEND=cpu $(MAKE) install-docs
+	UV_NO_SYNC=true EXECUTE_NOTEBOOKS=true $(MAKE) build-docs
+	# docs.fgfm.dev is shared between projects, so the site lives under /torch-cam/
+	rm -rf ${DOCS_DIR}/dist
+	mkdir ${DOCS_DIR}/dist
+	mv ${DOCS_DIR}/site ${DOCS_DIR}/dist/torch-cam
+	cp ${DOCS_DIR}/_headers ${DOCS_DIR}/_redirects ${DOCS_DIR}/dist/
+
 
 ########################################################
 # Demo

@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: Documentation
-    url: https://frgfm.github.io/torch-cam/
+    url: https://docs.fgfm.dev/torch-cam/
     about: Please consult the documentation before creating an issue.
   - name: Usage questions
     url: https://github.com/frgfm/torch-cam/discussions
