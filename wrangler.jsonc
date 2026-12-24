@@ -1,6 +1,7 @@
 {
   "$schema": "https://cdn.jsdelivr.net/npm/wrangler/config-schema.json",
   "name": "torchcam-docs",
+  "main": "./docs/worker.mjs",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": true,
@@ -8,6 +9,20 @@
   "previews": {},
   "assets": {
     "directory": "./docs/site",
+    "binding": "ASSETS",
+    // Only pages need the Worker; other files stay free and unlimited.
+    "run_worker_first": [
+      "/*",
+      "!/assets/*",
+      "!/img/*",
+      "!/js/*",
+      "!/search/*",
+      "!/llms.txt",
+      "!/llms-full.txt",
+      "!/objects.inv",
+      "!/robots.txt",
+      "!/sitemap.xml"
+    ],
     "not_found_handling": "404-page"
   }
 }

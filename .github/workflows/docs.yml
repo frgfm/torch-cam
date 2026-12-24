@@ -28,6 +28,8 @@ jobs:
           make build-docs
       - name: Documentation sanity check
         run: test -e docs/site/index.html || exit
+      - name: Test the Cloudflare Worker
+        run: node --test docs/worker.test.mjs
       - name: Upload documentation artifact
         if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
