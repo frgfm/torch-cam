@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://frgfm.github.io/torch-cam/sitemap.xml
