@@ -1,4 +1,6 @@
-// Answers GET /.well-known/search?q=… from the index that MkDocs builds for the search box.
+// Answers GET /torch-cam/.well-known/search?q=… from the index that MkDocs builds for the search box.
+
+export const BASE = "/torch-cam/";
 
 const STOP_WORDS = new Set(
   "a an and are can do does for how i in is it my of on or that the this to use what when where which why with".split(" "),
@@ -81,12 +83,12 @@ export async function search(request, url, assets) {
   }
 
   if (!cachedSections) {
-    const index = await assets.fetch(new URL("/search/search_index.json", url));
+    const index = await assets.fetch(new URL(`${BASE}search/search_index.json`, url));
     if (!index.ok) return respond("Search is temporarily unavailable.\n", 503, { "Retry-After": "60" });
     cachedSections = parseIndex(await index.json());
   }
   const results = rank(cachedSections, query).map(({ section, term }) => {
-    const link = `## [${escapeMarkdown(section.title)}](${url.origin}/${section.location})`;
+    const link = `## [${escapeMarkdown(section.title)}](${url.origin}${BASE}${section.location})`;
     return section.plain ? `${link}\n\n> ${escapeMarkdown(excerpt(section, term))}` : link;
   });
   return respond(`# Search results for: ${escapeMarkdown(query)}\n\n${results.join("\n\n") || "No matching pages."}\n`);

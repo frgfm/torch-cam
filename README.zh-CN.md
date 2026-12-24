@@ -43,7 +43,7 @@
   </a>
 </p>
 <p align="center">
-  <a href="https://frgfm.github.io/torch-cam">
+  <a href="https://docs.fgfm.dev/torch-cam">
     <img src="https://img.shields.io/github/actions/workflow/status/frgfm/torch-cam/docs.yml?branch=main&label=Documentation&logo=read-the-docs&logoColor=white&style=flat-square" alt="文档状态">
   </a>
 </p>
@@ -65,7 +65,7 @@
 
 TorchCAM 利用 [PyTorch 的钩子机制](https://pytorch.org/tutorials/beginner/former_torchies/nnft_tutorial.html#forward-and-backward-function-hooks)，自动获取生成类激活图所需的全部信息，无需用户执行额外操作。每个 CAM 对象都是模型的一个封装器。
 
-你可以在[文档](https://frgfm.github.io/torch-cam/reference/methods/)中查看所有支持的 CAM 方法，然后按如下方式使用：
+你可以在[文档](https://docs.fgfm.dev/torch-cam/reference/methods/)中查看所有支持的 CAM 方法，然后按如下方式使用：
 
 ```python
 from torchvision.models import get_model, get_model_weights
@@ -134,9 +134,9 @@ plt.imshow(result); plt.axis('off'); plt.tight_layout(); plt.show()
 ![叠加热力图](https://github.com/frgfm/torch-cam/releases/download/v0.1.2/overlayed_heatmap.png)
 
 > [!TIP]
-> 正在使用自己的模型（而非 torchvision 模型）、Vision Transformer、3D/视频数据或批量输入？请阅读[**高级用法指南**](https://frgfm.github.io/torch-cam/getting-started/advanced-usage/)，其中还介绍了如何选择合适的 `target_layer` 和 CAM 方法。
+> 正在使用自己的模型（而非 torchvision 模型）、Vision Transformer、3D/视频数据或批量输入？请阅读[**高级用法指南**](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/)，其中还介绍了如何选择合适的 `target_layer` 和 CAM 方法。
 >
-> 遇到 `cannot register a hook ...`、`requires grad`、`NaN` 或空白热力图？请参阅[**故障排查指南**](https://frgfm.github.io/torch-cam/getting-started/troubleshooting/)。
+> 遇到 `cannot register a hook ...`、`requires grad`、`NaN` 或空白热力图？请参阅[**故障排查指南**](https://docs.fgfm.dev/torch-cam/getting-started/troubleshooting/)。
 
 ## 安装
 
@@ -178,14 +178,14 @@ pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"
 - [LeGrad](https://arxiv.org/abs/2404.03214)：利用视觉 Transformer 各层注意力概率的正梯度生成解释图。
 - [RefineCAM](https://arxiv.org/abs/2605.14641)：融合多个网络层以生成高分辨率类激活图。
 
-*不知道该用哪一种？请参阅[如何选择 CAM 方法](https://frgfm.github.io/torch-cam/getting-started/advanced-usage/#choosing-a-cam-method)。*
+*不知道该用哪一种？请参阅[如何选择 CAM 方法](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/#choosing-a-cam-method)。*
 
 <p align="center">
     <a alt="袋鼠视频 CAM">
         <img src="https://github.com/frgfm/torch-cam/releases/download/v0.2.0/video_example_wallaby.gif" /></a>
 </p>
 <p align="center">
-    <em>来源：<a href="https://www.youtube.com/watch?v=hZJN5BzKfxk">YouTube 视频</a>（激活图由 <a href="https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.LayerCAM">Layer-CAM</a> 和预训练的 <a href="https://pytorch.org/vision/stable/models.html#torchvision.models.resnet18">ResNet-18</a> 生成）</em>
+    <em>来源：<a href="https://www.youtube.com/watch?v=hZJN5BzKfxk">YouTube 视频</a>（激活图由 <a href="https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.LayerCAM">Layer-CAM</a> 和预训练的 <a href="https://pytorch.org/vision/stable/models.html#torchvision.models.resnet18">ResNet-18</a> 生成）</em>
 </p>
 
 
@@ -194,7 +194,7 @@ pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"
 
 ### 文档
 
-完整的软件包文档可在[这里](https://frgfm.github.io/torch-cam/)查看，其中包含详细说明。
+完整的软件包文档可在[这里](https://docs.fgfm.dev/torch-cam/)查看，其中包含详细说明。
 
 ### 在线演示
 
@@ -233,21 +233,21 @@ python scripts/cam_example.py --arch resnet18 --class-idx 232 --rows 2
 CAM 方法旨在通过指出对模型输出影响最大的因素来提高模型的可解释性。理想情况下，CAM 应标出所有会影响分类分数的视觉线索。
 这里使用两个指标：
 
-- [置信度提升（Increase in Confidence）](https://frgfm.github.io/torch-cam/reference/metrics/#torchcam.metrics.ClassificationMetric)（越高越好）：使用 CAM 对输入施加掩码后，原始预测类别的概率提高的样本比例。
-- [平均下降（Average Drop）](https://frgfm.github.io/torch-cam/reference/metrics/#torchcam.metrics.ClassificationMetric)（越低越好）：施加掩码后，该类别概率相对下降幅度的均值；概率提高时下降幅度记为零。
+- [置信度提升（Increase in Confidence）](https://docs.fgfm.dev/torch-cam/reference/metrics/#torchcam.metrics.ClassificationMetric)（越高越好）：使用 CAM 对输入施加掩码后，原始预测类别的概率提高的样本比例。
+- [平均下降（Average Drop）](https://docs.fgfm.dev/torch-cam/reference/metrics/#torchcam.metrics.ClassificationMetric)（越低越好）：施加掩码后，该类别概率相对下降幅度的均值；概率提高时下降幅度记为零。
 
 下表保留的是使用早期指标及 CAM 实现得到的 **2025 年 10 月历史结果**，尚未使用当前实现重新验证。ResNet-18 的 LayerCAM 行已根据记录的 CSV 和[原始评测笔记本](https://github.com/frgfm/notebooks/blob/main/torch-cam/performance_benchmark.ipynb)修正。
 
 | CAM 方法 | 架构 | 平均下降（↓） | 置信度提升（↑） |
 | -------- | ---- | ------------- | ---------------- |
-| [GradCAM](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.GradCAM) | resnet18 | 0.2686 | 0.2250 |
-| [GradCAMpp](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.GradCAMpp) | resnet18 | 0.5271 | 0.1962 |
-| [SmoothGradCAMpp](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.SmoothGradCAMpp) | resnet18 | 0.2088 | 0.2499 |
-| [LayerCAM](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.LayerCAM) | resnet18 | 0.1805 | 0.2894 |
-| [GradCAM](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.GradCAM) | mobilenet_v3_large | 0.2678 | 0.3483 |
-| [GradCAMpp](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.GradCAMpp) | mobilenet_v3_large | 0.3182 | 0.2535 |
-| [SmoothGradCAMpp](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.SmoothGradCAMpp) | mobilenet_v3_large | 0.2681 | 0.2678 |
-| [LayerCAM](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.LayerCAM) | mobilenet_v3_large | 0.2526 | 0.2882 |
+| [GradCAM](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.GradCAM) | resnet18 | 0.2686 | 0.2250 |
+| [GradCAMpp](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.GradCAMpp) | resnet18 | 0.5271 | 0.1962 |
+| [SmoothGradCAMpp](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.SmoothGradCAMpp) | resnet18 | 0.2088 | 0.2499 |
+| [LayerCAM](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.LayerCAM) | resnet18 | 0.1805 | 0.2894 |
+| [GradCAM](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.GradCAM) | mobilenet_v3_large | 0.2678 | 0.3483 |
+| [GradCAMpp](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.GradCAMpp) | mobilenet_v3_large | 0.3182 | 0.2535 |
+| [SmoothGradCAMpp](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.SmoothGradCAMpp) | mobilenet_v3_large | 0.2681 | 0.2678 |
+| [LayerCAM](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.LayerCAM) | mobilenet_v3_large | 0.2526 | 0.2882 |
 
 记录的评测方案使用 [imagenette2-320](https://github.com/fastai/imagenette) 验证集，先执行 `Resize(256)`，再执行 `CenterCrop(224)`；ResNet-18 和 MobileNet V3 Large 的目标层分别为 `layer4` 和 `features`，评测类别为输入的原始预测类别。掩码操作将经过 ImageNet 标准化的输入与 CAM 相乘，因此零掩码对应 ImageNet 的平均 RGB 颜色，而非黑色。原始评测未记录随机种子；随机 CAM 方法及 CAM 或指标数值计算的变更都需要重新运行评测。
 
@@ -269,20 +269,20 @@ python scripts/eval_perf.py ~/Downloads/imagenette2-320 LayerCAM --arch mobilene
 
 | CAM 方法 | 架构 | CPU 平均值（标准差） |
 | -------- | ---- | -------------------- |
-| [CAM](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.CAM) | resnet18           | 0.14ms (0.03ms)      |
-| [GradCAM](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.GradCAM) | resnet18           | 40.66ms (1.82ms)     |
-| [GradCAMpp](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.GradCAMpp) | resnet18           | 41.61ms (3.24ms)     |
-| [SmoothGradCAMpp](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.SmoothGradCAMpp) | resnet18           | 239.27ms (7.85ms)    |
-| [ScoreCAM](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.ScoreCAM) | resnet18           | 6796.89ms (415.14ms) |
-| [XGradCAM](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.XGradCAM) | resnet18           | 40.63ms (2.03ms)     |
-| [LayerCAM](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.LayerCAM) | resnet18           | 40.91ms (1.79ms)     |
-| [CAM](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.CAM) | mobilenet_v3_large | 不适用*              |
-| [GradCAM](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.GradCAM) | mobilenet_v3_large | 26.64ms (3.46ms)     |
-| [GradCAMpp](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.GradCAMpp) | mobilenet_v3_large | 25.50ms (3.10ms)     |
-| [SmoothGradCAMpp](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.SmoothGradCAMpp) | mobilenet_v3_large | 156.25ms (4.89ms)    |
-| [ScoreCAM](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.ScoreCAM) | mobilenet_v3_large | 679.16ms (55.04ms)   |
-| [XGradCAM](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.XGradCAM) | mobilenet_v3_large | 24.21ms (2.94ms)     |
-| [LayerCAM](https://frgfm.github.io/torch-cam/reference/methods/#torchcam.methods.LayerCAM) | mobilenet_v3_large | 25.14ms (3.17ms)     |
+| [CAM](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.CAM) | resnet18           | 0.14ms (0.03ms)      |
+| [GradCAM](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.GradCAM) | resnet18           | 40.66ms (1.82ms)     |
+| [GradCAMpp](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.GradCAMpp) | resnet18           | 41.61ms (3.24ms)     |
+| [SmoothGradCAMpp](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.SmoothGradCAMpp) | resnet18           | 239.27ms (7.85ms)    |
+| [ScoreCAM](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.ScoreCAM) | resnet18           | 6796.89ms (415.14ms) |
+| [XGradCAM](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.XGradCAM) | resnet18           | 40.63ms (2.03ms)     |
+| [LayerCAM](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.LayerCAM) | resnet18           | 40.91ms (1.79ms)     |
+| [CAM](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.CAM) | mobilenet_v3_large | 不适用*              |
+| [GradCAM](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.GradCAM) | mobilenet_v3_large | 26.64ms (3.46ms)     |
+| [GradCAMpp](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.GradCAMpp) | mobilenet_v3_large | 25.50ms (3.10ms)     |
+| [SmoothGradCAMpp](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.SmoothGradCAMpp) | mobilenet_v3_large | 156.25ms (4.89ms)    |
+| [ScoreCAM](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.ScoreCAM) | mobilenet_v3_large | 679.16ms (55.04ms)   |
+| [XGradCAM](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.XGradCAM) | mobilenet_v3_large | 24.21ms (2.94ms)     |
+| [LayerCAM](https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.LayerCAM) | mobilenet_v3_large | 25.14ms (3.17ms)     |
 
 **基础 CAM 方法无法用于包含多个全连接层的架构。*
 
@@ -314,7 +314,7 @@ python scripts/eval_latency.py SmoothGradCAMpp
 
 [同济子豪兄（TommyZihao）](https://github.com/TommyZihao) 的中文 [CAM 视频教程](https://www.bilibili.com/video/BV1JG4y1s74x)介绍了 TorchCAM 和 pytorch-grad-cam，并提供用于图像、视频和摄像头的 [TorchCAM 示例笔记本](https://github.com/TommyZihao/Train_Custom_Dataset/tree/main/图像分类/6-可解释性分析、显著性分析/1.torch-cam工具包：CAM热力图)。
 
-这些示例发布于 2022 年。调整环境配置和代码时，请参阅当前的[安装说明](#安装)和[文档](https://frgfm.github.io/torch-cam/)。
+这些示例发布于 2022 年。调整环境配置和代码时，请参阅当前的[安装说明](#安装)和[文档](https://docs.fgfm.dev/torch-cam/)。
 
 ## 作者
 

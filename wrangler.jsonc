@@ -3,25 +3,29 @@
   "name": "torchcam-docs",
   "main": "./docs/worker.mjs",
   "compatibility_date": "2026-12-01",
-  "workers_dev": true,
+  // More specific than the docs.fgfm.dev custom domain of the lint-my-headers-docs Worker.
+  "routes": [
+    { "pattern": "docs.fgfm.dev/torch-cam", "zone_name": "fgfm.dev" },
+    { "pattern": "docs.fgfm.dev/torch-cam/*", "zone_name": "fgfm.dev" }
+  ],
+  "workers_dev": false,
   "preview_urls": true,
   // Gives each pull request branch its own preview.
   "previews": {},
   "assets": {
-    "directory": "./docs/site",
+    "directory": "./docs/dist",
     "binding": "ASSETS",
     // Only pages need the Worker; other files stay free and unlimited.
     "run_worker_first": [
       "/*",
-      "!/assets/*",
-      "!/img/*",
-      "!/js/*",
-      "!/search/*",
-      "!/llms.txt",
-      "!/llms-full.txt",
-      "!/objects.inv",
-      "!/robots.txt",
-      "!/sitemap.xml"
+      "!/torch-cam/assets/*",
+      "!/torch-cam/img/*",
+      "!/torch-cam/js/*",
+      "!/torch-cam/search/*",
+      "!/torch-cam/llms.txt",
+      "!/torch-cam/llms-full.txt",
+      "!/torch-cam/objects.inv",
+      "!/torch-cam/sitemap.xml"
     ],
     "not_found_handling": "404-page"
   }

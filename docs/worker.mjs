@@ -1,8 +1,8 @@
 // Serves the Markdown copy of a page to clients that prefer it over HTML, and answers agent searches.
 
-import { search } from "./search.mjs";
+import { BASE, search } from "./search.mjs";
 
-const SEARCH_PATH = "/.well-known/search";
+const SEARCH_PATH = `${BASE}.well-known/search`;
 
 // docs/overrides/main.html has the same entries for HTML pages.
 const searchFrontMatter = (origin) => `---

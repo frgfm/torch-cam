@@ -1,0 +1,3 @@
+# Cloudflare response headers: point agents to the docs summary and API reference
+/torch-cam/
+  Link: </torch-cam/llms.txt>; rel="describedby"; type="text/plain", </torch-cam/reference/methods/>; rel="service-doc"; type="text/html"

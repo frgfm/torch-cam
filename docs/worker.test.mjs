@@ -29,7 +29,7 @@ test("pages without a Markdown copy fall back to HTML", async () => {
     assert.deepEqual([response.status, response.headers.get("Vary")], [status, "Accept"]);
     const text = await response.text();
     assert.ok(text.endsWith(body), text);
-    assert.equal(text.includes('endpoint: "https://docs.test/.well-known/search?q={query}"'), body === "markdown a");
+    assert.equal(text.includes('endpoint: "https://docs.test/torch-cam/.well-known/search?q={query}"'), body === "markdown a");
   }
 });
 
@@ -39,7 +39,7 @@ test("search ranks sections and rejects bad requests", async () => {
     { location: "a/#layer", title: "Choosing the <code>target_layer</code>", text: "<p>Pick a late layer.</p>" },
   ];
   const ask = (query, { method = "GET", status = 200 } = {}) =>
-    worker.fetch(new Request(`https://docs.test/.well-known/search${query}`, { method }), {
+    worker.fetch(new Request(`https://docs.test/torch-cam/.well-known/search${query}`, { method }), {
       ASSETS: { fetch: async () => new Response(JSON.stringify({ docs }), { status }) },
     });
 
@@ -49,7 +49,7 @@ test("search ranks sections and rejects bad requests", async () => {
   const found = await ask("?q=which+layer%3F");
   assert.equal(found.headers.get("Content-Type"), "text/markdown; charset=utf-8");
   const text = await found.text();
-  assert.match(text, /^# Search results for: which layer\?\n\n## \[Choosing the target\\_layer\]\(https:\/\/docs\.test\/a\/#layer\)/);
+  assert.match(text, /^# Search results for: which layer\?\n\n## \[Choosing the target\\_layer\]\(https:\/\/docs\.test\/torch-cam\/a\/#layer\)/);
   assert.doesNotMatch(text, /Hooks/);
 
   assert.match(await (await ask("?q=hooks")).text(), /hooks \\<after\\> use/);

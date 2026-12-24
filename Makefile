@@ -102,8 +102,11 @@ build-docs-cloudflare: ${DOCS_DIR}
 	uv venv --python 3.11
 	UV_TORCH_BACKEND=cpu $(MAKE) install-docs
 	UV_NO_SYNC=true EXECUTE_NOTEBOOKS=true $(MAKE) build-docs
-	# The 404 page links to /torch-cam/, the GitHub Pages path
-	echo '/torch-cam/* /:splat 302' > ${DOCS_DIR}/site/_redirects
+	# docs.fgfm.dev is shared between projects, so the site lives under /torch-cam/
+	rm -rf ${DOCS_DIR}/dist
+	mkdir ${DOCS_DIR}/dist
+	mv ${DOCS_DIR}/site ${DOCS_DIR}/dist/torch-cam
+	cp ${DOCS_DIR}/_headers ${DOCS_DIR}/_redirects ${DOCS_DIR}/dist/
 
 
 ########################################################

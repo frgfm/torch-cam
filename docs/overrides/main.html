@@ -16,7 +16,7 @@
 {% block extrahead %}
   {{ super() }}
   <meta name="agent:instructions" content="Search the TorchCAM documentation by sending keywords or a question in the q parameter. Results are Markdown.">
-  <meta name="agent:endpoint" content="https://torchcam-docs.fgfm.workers.dev/.well-known/search?q={query}">
+  <meta name="agent:endpoint" content="{{ config.site_url }}.well-known/search?q={query}">
   <meta name="agent:method" content="GET">
   <meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">
 {% endblock %}

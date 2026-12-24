@@ -78,10 +78,10 @@ scripts = [
 ]
 
 [project.urls]
-documentation = "https://frgfm.github.io/torch-cam"
+documentation = "https://docs.fgfm.dev/torch-cam"
 repository = "https://github.com/frgfm/torch-cam"
 tracker = "https://github.com/frgfm/torch-cam/issues"
-changelog = "https://frgfm.github.io/torch-cam/notes/changelog/"
+changelog = "https://docs.fgfm.dev/torch-cam/notes/changelog/"
 
 [tool.uv.build-backend]
 module-name = "torchcam"
