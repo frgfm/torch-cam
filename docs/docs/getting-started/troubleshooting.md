@@ -56,7 +56,9 @@ stay under `no_grad` if you like.
 | Activation-based (`CAM`, `ScoreCAM`, …) | `torch.no_grad()` or `torch.inference_mode()` is fine. | No backward pass. |
 | Gradient-based (`GradCAM`, `LayerCAM`, …) | Keep autograd enabled. | Backward runs inside the extractor. |
 
-## `AssertionError: Inputs need to be forwarded in the model ...`
+## `AssertionError: Run a successful model forward before computing CAMs`
+
+TorchCAM 0.5.0 reports this as `Inputs need to be forwarded in the model ...`.
 
 The extractor reads activations through hooks that are only active while it is "open". Run the forward pass
 **after** creating the extractor (or inside its `with` block), not before:
@@ -127,6 +129,11 @@ the CAM forward. Disabling capture preserves existing captures and does not clos
 Use `reset_hooks()` to clear captured inputs, activations, and gradients while keeping hooks registered;
 run a fresh model forward before extracting another CAM.
 
+!!! warning "TorchCAM 0.5.0 can return a stale map"
+    The checks below are not in 0.5.0. If a forward pass skips a target layer, activation-based methods can
+    silently return the map of the previous input. Call `reset_hooks()` before each forward, or use the
+    [Git install](installation.md).
+
 Each enabled model forward discards previous captures. CAM extraction requires a successful forward through
 every target layer; a failed forward or a skipped conditional branch raises `AssertionError` instead of reusing
 features from an earlier input. Run the full model again through the selected layers to recover.
@@ -158,8 +165,9 @@ which removes the hooks automatically on exit.
 
 ## `ImportError: cannot import name '...' from 'torchcam'`
 
-The symbol exists in a newer release than the one installed. Upgrade with `pip install -U torchcam`, or install
-the latest unreleased version from source (see the [installation guide](installation.md)).
+The symbol is newer than your installed version. Check the [installation guide](installation.md) for features that are
+not in the stable release: those need the Git install, which requires PyTorch 2.13 or higher. For any other symbol,
+upgrade with `pip install -U torchcam`.
 
 ## Still stuck?
 

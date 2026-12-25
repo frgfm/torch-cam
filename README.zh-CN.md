@@ -19,7 +19,7 @@
   <a href="https://github.com/astral-sh/ty">
     <img src="https://img.shields.io/badge/Typecheck-Ty-261230?style=flat-square&logo=astral&logoColor=white" alt="ty">
   </a>
-  <a href="https://www.codacy.com/gh/frgfm/torch-cam/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=frgfm/torch-cam&amp;utm_campaign=Badge_Grade"><img src="https://app.codacy.com/project/badge/Grade/87eaeec3e15442188f96c36bace5faf4"/></a>
+  <a href="https://www.codacy.com/gh/frgfm/torch-cam/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=frgfm/torch-cam&amp;utm_campaign=Badge_Grade"><img src="https://app.codacy.com/project/badge/Grade/87eaeec3e15442188f96c36bace5faf4" alt="Codacy 代码质量评级"/></a>
   <a href="https://codecov.io/gh/frgfm/torch-cam">
     <img src="https://img.shields.io/codecov/c/github/frgfm/torch-cam.svg?logo=codecov&style=flat-square&label=Coverage" alt="测试覆盖率">
   </a>
@@ -51,8 +51,7 @@
 一种简单的方法，用于提取 PyTorch 卷积层中特定类别的激活信息。
 
 <p align="center">
-    <a alt="CAM 示例">
-        <img src="https://github.com/frgfm/torch-cam/releases/download/v0.3.1/example.png" /></a>
+    <img src="https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example.jpg" alt="边境牧羊犬照片及其九种 CAM 热力图叠加结果：CAM、GradCAM、GradCAMpp、SmoothGradCAMpp、ScoreCAM、SSCAM、ISCAM、XGradCAM 和 LayerCAM。所有方法的高响应区域都集中在狗身上，其中 SSCAM 的范围最大。">
 </p>
 <p align="center">
     <em>来源：<a href="https://www.woopets.fr/assets/races/000/066/big-portrait/border-collie.jpg">woopets</a> 的图片（激活图由预训练的 <a href="https://pytorch.org/vision/stable/models.html#torchvision.models.resnet18">ResNet-18</a> 生成）</em>
@@ -84,7 +83,7 @@ cam_extractor = LayerCAM(model)
 配置好 CAM 提取器后，只需像往常一样使用模型对数据进行推理。如果需要其他信息，提取器会自动获取。
 
 ```python
-from torchvision.io import decode_image
+from torchvision.io import decode_image, read_file
 from torchvision.models import get_model, get_model_weights
 from torchcam.methods import LayerCAM
 
@@ -92,7 +91,7 @@ from torchcam.methods import LayerCAM
 weights = get_model_weights("resnet18").DEFAULT
 model = get_model("resnet18", weights=weights).eval()
 preprocess = weights.transforms()
-img = decode_image("path/to/your/image.jpg")
+img = decode_image(read_file("path/to/your/image.jpg"))
 
 input_tensor = preprocess(img)
 
@@ -112,7 +111,7 @@ import matplotlib.pyplot as plt
 plt.imshow(activation_map[0].squeeze(0).numpy()); plt.axis('off'); plt.tight_layout(); plt.show()
 ```
 
-![原始热力图](https://github.com/frgfm/torch-cam/releases/download/v0.1.2/raw_heatmap.png)
+![7×7 热力图：中央一列最亮，边缘最暗。](https://github.com/frgfm/torch-cam/releases/download/v0.1.2/raw_heatmap.png)
 
 也可以将热力图叠加到输入图片上：
 
@@ -131,7 +130,7 @@ result = overlay_mask(to_pil_image(model_image), to_pil_image(activation_map[0].
 plt.imshow(result); plt.axis('off'); plt.tight_layout(); plt.show()
 ```
 
-![叠加热力图](https://github.com/frgfm/torch-cam/releases/download/v0.1.2/overlayed_heatmap.png)
+![叠加在边境牧羊犬照片上的热力图：狗的面部和胸部为红色，向外经黄色、绿色过渡到背景的蓝色。](https://github.com/frgfm/torch-cam/releases/download/v0.1.2/overlayed_heatmap.png)
 
 > [!TIP]
 > 正在使用自己的模型（而非 torchvision 模型）、Vision Transformer、3D/视频数据或批量输入？请阅读[**高级用法指南**](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/)，其中还介绍了如何选择合适的 `target_layer` 和 CAM 方法。
@@ -140,17 +139,17 @@ plt.imshow(result); plt.axis('off'); plt.tight_layout(); plt.show()
 
 ## 安装
 
-安装 TorchCAM 需要 Python 3.11 或更高版本，以及 [uv](https://docs.astral.sh/uv/) 或 [pip](https://pip.pypa.io/en/stable/installation/)。当前开发版本要求 PyTorch 2.13 或更高版本（`torch>=2.13,<3`）和 Pillow 13 或更高版本，支持 NumPy 1.26.4 和 NumPy 2（`numpy>=1.26.4,<3`）。PyTorch 2.13 对应 torchvision 0.28。
-
-在 macOS 上，此版本的 PyTorch 预编译包要求 macOS 14 或更高版本及 Apple Silicon，不提供 Intel Mac 预编译包。
+安装 TorchCAM 需要 Python 3.11 或更高版本，以及 [uv](https://docs.astral.sh/uv/) 或 [pip](https://pip.pypa.io/en/stable/installation/)。以下两个版本均支持 NumPy 1.26.4 和 NumPy 2（`numpy>=1.26.4,<3`）。请使用与 PyTorch 版本对应的 torchvision。对于 TorchCAM 支持的版本，PyTorch 均不提供 Intel Mac 预编译包。
 
 ### 稳定版本
 
 可以通过 [PyPI](https://pypi.org/project/torchcam/) 安装最新的稳定版本：
 
 ```shell
-pip install torchcam
+pip install torchcam torchvision
 ```
+
+0.5.0 版本要求 PyTorch 2.4.1 或更高版本（`torch>=2.4.1,<3`）和 Pillow 9.3 或更高版本。
 
 ### 最新开发版本
 
@@ -159,6 +158,8 @@ pip install torchcam
 ```shell
 pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"
 ```
+
+此版本要求 PyTorch 2.13 或更高版本（`torch>=2.13,<3`，对应 torchvision 0.28）和 Pillow 13 或更高版本。在 macOS 上，其 PyTorch 预编译包要求 Apple Silicon 及 macOS 14 或更高版本。
 
 
 ## CAM 方法一览
@@ -181,8 +182,7 @@ pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"
 *不知道该用哪一种？请参阅[如何选择 CAM 方法](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/#choosing-a-cam-method)。*
 
 <p align="center">
-    <a alt="袋鼠视频 CAM">
-        <img src="https://github.com/frgfm/torch-cam/releases/download/v0.2.0/video_example_wallaby.gif" /></a>
+    <img src="https://github.com/frgfm/torch-cam/releases/download/v0.2.0/video_example_wallaby.gif" alt="沙袋鼠视频动画，每一帧都叠加了 LayerCAM 热力图。">
 </p>
 <p align="center">
     <em>来源：<a href="https://www.youtube.com/watch?v=hZJN5BzKfxk">YouTube 视频</a>（激活图由 <a href="https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.LayerCAM">Layer-CAM</a> 和预训练的 <a href="https://pytorch.org/vision/stable/models.html#torchvision.models.resnet18">ResNet-18</a> 生成）</em>
@@ -214,7 +214,7 @@ pip install -e ".[demo]"
 streamlit run demo/app.py
 ```
 
-![TorchCAM 演示](https://github.com/frgfm/torch-cam/releases/download/v0.2.0/torchcam_demo.png)
+![旧版 TorchCAM 演示应用：并排显示输入图片、原始 CAM 和叠加结果，侧边栏用于选择模型和 CAM 设置。](https://github.com/frgfm/torch-cam/releases/download/v0.2.0/torchcam_demo.png)
 
 ### 可视化脚本
 
@@ -224,7 +224,7 @@ streamlit run demo/app.py
 python scripts/cam_example.py --arch resnet18 --class-idx 232 --rows 2
 ```
 
-![GradCAM 示例](https://github.com/frgfm/torch-cam/releases/download/v0.3.1/example.png)
+![边境牧羊犬照片及其九种 CAM 热力图叠加结果：CAM、GradCAM、GradCAMpp、SmoothGradCAMpp、ScoreCAM、SSCAM、ISCAM、XGradCAM 和 LayerCAM。所有方法的高响应区域都集中在狗身上，其中 SSCAM 的范围最大。](https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example.jpg)
 
 *可以运行 `python scripts/cam_example.py --help` 查看脚本的所有参数。*
 
@@ -309,6 +309,8 @@ python scripts/eval_latency.py SmoothGradCAMpp
 | [Vision Transformer](https://github.com/frgfm/notebooks/blob/main/torch-cam/vision_transformers.ipynb) | 使用 LeGrad 和基于 token 的 GradCAM 解释 torchvision ViT | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/vision_transformers.ipynb) |
 | [延迟评测](https://github.com/frgfm/notebooks/blob/main/torch-cam/latency_benchmark.ipynb) | 在自己的硬件上测量 CAM 提取延迟和端到端延迟 | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/latency_benchmark.ipynb) |
 | [效果评测](https://github.com/frgfm/notebooks/blob/main/torch-cam/performance_benchmark.ipynb) | 指定基线，评估置信度指标和删除/插入忠实度指标 | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/performance_benchmark.ipynb) |
+| [验证集审查](https://github.com/frgfm/notebooks/blob/main/torch-cam/validation_audit.ipynb) | 检查一组固定的失败样本和成功对照样本，并保存报告 | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/validation_audit.ipynb) |
+| [捷径诊断与修复](https://github.com/frgfm/notebooks/blob/main/torch-cam/shortcut_repair.ipynb) | 训练一个依赖捷径特征的模型，并检验 CAM 引导训练能否修复它 | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/shortcut_repair.ipynb) |
 
 ### 社区教程
 

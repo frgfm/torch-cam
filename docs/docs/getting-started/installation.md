@@ -3,10 +3,14 @@
 The online documentation follows the repository's `main` branch. Choose the install that matches the API you
 want to use:
 
-| Source | Install | What you get |
-| --- | --- | --- |
-| **PyPI (stable)** | `pip install torchcam` | Latest tagged [release](https://github.com/frgfm/torch-cam/releases/latest). |
-| **Git (`main`)** | `pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"` | Unreleased changes matching this site. |
+| Source | Install | What you get | Requires |
+| --- | --- | --- | --- |
+| **PyPI (stable)** | `pip install torchcam` | Latest tagged [release](https://github.com/frgfm/torch-cam/releases/latest). | 0.5.0: PyTorch 2.4.1+, Pillow 9.3+ |
+| **Git (`main`)** | `pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"` | Unreleased changes matching this site. | PyTorch 2.13+, Pillow 13+ |
+
+These features are not in 0.5.0 and need the Git install: `EigenCAM`, `TAM`, `EntropyGradient`, `TokenAblation`,
+`TokenIG`, `DeletionInsertionMetric.evaluate()`, the `context` argument of `PredictionExplanation.save()`, and the
+`closed` property of extractors.
 
 The development version requires PyTorch 2.13 or higher within the 2.x series and supports both NumPy 1.26.4
 and NumPy 2 (`numpy>=1.26.4,<3`). This floor includes fixes for
@@ -18,10 +22,10 @@ use the release matching your PyTorch version; PyTorch 2.13 pairs with torchvisi
 
 Matplotlib 3.8.4 or higher, below version 4, is also required. Earlier Matplotlib wheels can fail to import with NumPy 2.
 
-Pillow 13 or higher is required for the core library and demo; its [release notes](https://pillow.readthedocs.io/en/latest/releasenotes/13.0.0.html) list the image-parsing fixes.
+The development version requires Pillow 13 or higher for the core library and demo; its [release notes](https://pillow.readthedocs.io/en/latest/releasenotes/13.0.0.html) list the image-parsing fixes.
 
-On macOS, the PyTorch 2.13 wheels support Apple Silicon on macOS 14 or later. PyTorch does not publish matching
-Intel Mac wheels at this version floor.
+On macOS, the PyTorch 2.13 wheels support Apple Silicon on macOS 14 or later. PyTorch publishes no Intel Mac wheels
+for the versions that either TorchCAM install supports.
 
 Check the installed version when an example and your environment behave differently:
 
@@ -38,19 +42,19 @@ print(importlib.metadata.version("torchcam"))
 
 Create a virtual environment with your preferred Python version (3.11 or higher is required to use TorchCAM):
 ```bash
-$ uv venv --python 3.11
+uv venv --python 3.11
 ```
 
 === "Stable"
 
     ```bash
-    $ uv pip install torchcam
+    uv pip install torchcam
     ```
 
 === "Latest"
 
     ```bash
-    $ uv pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"
+    uv pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"
     ```
 
 
@@ -61,25 +65,25 @@ You'll need [Python](https://www.python.org/downloads/) 3.11 or higher, and a pa
 === "Stable"
 
     ```bash
-    $ uv pip install --system torchcam
+    uv pip install --system torchcam
     ```
 
 === "Latest"
 
     ```bash
-    $ uv pip install --system "torchcam @ git+https://github.com/frgfm/torch-cam.git"
+    uv pip install --system "torchcam @ git+https://github.com/frgfm/torch-cam.git"
     ```
 
 === "Stable (pip)"
 
     ```bash
-    $ pip install torchcam
+    pip install torchcam
     ```
 
 === "Latest (pip)"
 
     ```bash
-    $ pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"
+    pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"
     ```
 
 !!! info

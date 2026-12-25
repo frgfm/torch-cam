@@ -16,7 +16,7 @@
   <a href="https://github.com/astral-sh/ty">
     <img src="https://img.shields.io/badge/Typecheck-Ty-261230?style=flat-square&logo=astral&logoColor=white" alt="ty">
   </a>
-  <a href="https://www.codacy.com/gh/frgfm/torch-cam/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=frgfm/torch-cam&amp;utm_campaign=Badge_Grade"><img src="https://app.codacy.com/project/badge/Grade/87eaeec3e15442188f96c36bace5faf4"/></a>
+  <a href="https://www.codacy.com/gh/frgfm/torch-cam/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=frgfm/torch-cam&amp;utm_campaign=Badge_Grade"><img src="https://app.codacy.com/project/badge/Grade/87eaeec3e15442188f96c36bace5faf4" alt="Codacy code quality grade"/></a>
   <a href="https://codecov.io/gh/frgfm/torch-cam">
     <img src="https://img.shields.io/codecov/c/github/frgfm/torch-cam.svg?logo=codecov&style=flat-square&label=Coverage" alt="Test coverage percentage">
   </a>
@@ -50,8 +50,7 @@ Explain PyTorch decisions: activation maps for image classifiers, detectors, seg
 Debugging one surprising classifier result? Use the [predicted-versus-expected agent workflow](https://docs.fgfm.dev/torch-cam/getting-started/debug-prediction/), install the [portable skill](https://github.com/frgfm/torch-cam/blob/main/.agents/skills/torchcam-debug-prediction/SKILL.md) in your coding agent with `npx skills add frgfm/torch-cam`, or start from [`llms.txt`](https://docs.fgfm.dev/torch-cam/llms.txt).
 
 <p align="center">
-    <a alt="cam_examples">
-        <img src="https://github.com/frgfm/torch-cam/releases/download/v0.3.1/example.png" /></a>
+    <img src="https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example.jpg" alt="A border collie photo beside nine CAM heatmap overlays of it: CAM, GradCAM, GradCAMpp, SmoothGradCAMpp, ScoreCAM, SSCAM, ISCAM, XGradCAM and LayerCAM. Every method is strongest over the dog; SSCAM spreads widest.">
 </p>
 <p align="center">
     <em>Source: image from <a href="https://www.woopets.fr/assets/races/000/066/big-portrait/border-collie.jpg">woopets</a> (activation maps created with a pretrained <a href="https://pytorch.org/vision/stable/models.html#torchvision.models.resnet18">Resnet-18</a>)</em>
@@ -60,17 +59,133 @@ Debugging one surprising classifier result? Use the [predicted-versus-expected a
 
 ## Why TorchCAM
 
-- **13 CAM methods plus VLM token maps**: from CAM and Grad-CAM to class-independent EigenCAM, LeGrad, RefineCAM and [TAM](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/#token-activation-maps-for-vlms).
+- **13 CAM methods plus VLM token maps**: from CAM and Grad-CAM to class-independent EigenCAM\*, LeGrad, RefineCAM and [TAM](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/#token-activation-maps-for-vlms)\*.
 - **CNNs and Vision Transformers**: automatic target-layer resolution for CNNs, LeGrad and reshape transforms for ViTs.
 - **Beyond classification**: explain [detections, segmentation masks and embeddings](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/#understanding-targets-and-the-call-signature) with the same extractors.
-- **Text decision models**: fast `TokenAblation` measures each token's effect; `TokenIG` provides embedding Integrated Gradients with numerical checks. Both return class-specific signed maps, including for Laya's decision architecture.
+- **Text decision models**: fast `TokenAblation`\* measures each token's effect; `TokenIG`\* provides embedding Integrated Gradients with numerical checks. Both return class-specific signed maps, including for Laya's decision architecture.
 - **Lean**: fully typed, with only 4 runtime dependencies (PyTorch, NumPy, Pillow, Matplotlib).
 - **Measurable**: built-in faithfulness metrics (average drop, increase in confidence, deletion/insertion).
 - **Agent-ready**: `explain()` saves a manifest-backed evidence bundle that humans and coding agents can verify.
 
+\* Not in the stable 0.5.0 release: install the [latest version](#latest-version).
+
 ## Quick Tour
 
-### Explain a prediction
+### Start here
+
+**No install:** try the [demo in your browser](https://huggingface.co/spaces/frgfm/torch-cam), or run the [quicktour notebook in Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/quicktour.ipynb).
+
+**On your machine**, with Python 3.11 or higher:
+
+```shell
+pip install torchcam torchvision
+```
+
+Then run the next three code blocks in order. A CPU is enough. The first run downloads the ResNet-18 weights (about 45 MB).
+
+<!-- --8<-- [start:quickstart-input] -->
+```python
+from urllib.request import urlretrieve
+from torchvision.io import decode_image, read_file
+from torchvision.models import get_model, get_model_weights
+
+# Get a model and an image
+weights = get_model_weights("resnet18").DEFAULT
+model = get_model("resnet18", weights=weights).eval()
+preprocess = weights.transforms()
+urlretrieve("https://github.com/pytorch/hub/raw/master/images/dog.jpg", "dog.jpg")
+img = decode_image(read_file("dog.jpg"))
+
+input_tensor = preprocess(img)
+```
+<!-- --8<-- [end:quickstart-input] -->
+
+Compute the class activation map (CAM), a grid that scores how strongly each image region is linked to a class:
+
+<!-- --8<-- [start:quickstart-cam] -->
+```python hl_lines="3 7"
+from torchcam.methods import LayerCAM
+
+with LayerCAM(model) as cam_extractor:
+  out = model(input_tensor.unsqueeze(0))
+  # Explain the top prediction
+  class_idx = out.argmax().item()
+  activation_map = cam_extractor(class_idx, out)
+```
+<!-- --8<-- [end:quickstart-cam] -->
+
+Here `class_idx` is the index of the class to explain in the model's logits, its raw scores before softmax. `argmax` picks the top prediction. To explain another class, set `class_idx` by name, for example `weights.meta["categories"].index("tabby")`. The extractor returns one activation map per target layer.
+
+Show the raw map and overlay it on the image:
+
+<!-- --8<-- [start:quickstart-overlay] -->
+```python hl_lines="4 12"
+import matplotlib.pyplot as plt
+from torchvision.transforms.v2.functional import to_pil_image
+from torchvision.transforms.functional import center_crop, resize
+from torchcam.utils import overlay_mask
+
+# Use the same spatial transforms as inference, before normalization.
+model_image = center_crop(
+    resize(img, preprocess.resize_size, interpolation=preprocess.interpolation, antialias=preprocess.antialias),
+    preprocess.crop_size,
+)
+cam = activation_map[0].squeeze(0)
+overlay = overlay_mask(to_pil_image(model_image), to_pil_image(cam, mode="F"), alpha=0.5)
+
+fig, (left, right) = plt.subplots(1, 2, figsize=(9, 4), layout="constrained")
+heatmap = left.imshow(cam.numpy(), cmap="jet", vmin=0, vmax=1)
+fig.colorbar(heatmap, ax=left, label="Relative activation")
+left.set_title("Raw map")
+right.imshow(overlay)
+right.set_title("Overlay")
+for ax in (left, right):
+    ax.axis("off")
+fig.savefig("heatmap.png")
+plt.show()
+```
+<!-- --8<-- [end:quickstart-overlay] -->
+
+![Two views of one LayerCAM result for a Samoyed photo. Left: the raw 7 by 7 map with a color scale from 0 to 1, strongest at row 2, column 2, in the upper left. Right: the map over the photo, with red on the dog's face.](https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/heatmap.jpg)
+
+### How to read a heatmap
+
+<!-- --8<-- [start:heatmap-guide] -->
+- **Color:** red is strongest and blue is weakest. For color-blind readers or black-and-white print, pass `colormap="viridis"` to `overlay_mask`: yellow is strongest and dark purple is weakest.
+- **Scale:** each map is scaled on its own from 0 to 1. The values are not probabilities. Do not compare colors between images, classes or methods.
+- **Detail:** the raw map is a coarse grid, here 7 by 7, stretched over the image. Its edges are not object outlines.
+- **Overlay:** `overlay_mask` squares the values before coloring them, so weak regions look weaker. Read values from the raw map.
+
+You can also read the result as text:
+
+```python
+rows, cols = cam.shape
+row, col = divmod(cam.argmax().item(), cols)
+print(f"{weights.meta['categories'][class_idx]}: {out.softmax(-1)[0, class_idx]:.1%}")
+if cam.any():
+    print(f"Strongest cell: row {row + 1} of {rows}, column {col + 1} of {cols}, from the top left")
+    print(f"Cells above half of the maximum: {(cam > 0.5).float().mean():.0%}")
+else:
+    print("Blank map: no region stands out")
+```
+
+**What a heatmap does not prove:** it shows where a method links the image to a class score. It does not prove that the model is right, that the region caused the decision, or that the model is safe to use. Do not use it alone for a medical or other high-stakes decision.
+
+- **If two methods disagree,** neither is right by default: each measures something different. Check that both use the same class and layer, then [measure how the score changes](https://docs.fgfm.dev/torch-cam/reference/metrics/) when the highlighted regions are masked. Do not just keep the map that looks best.
+- **If you doubt a map,** compute it again with an untrained copy of the model (`weights=None`). If both maps look alike, the map says little about [what the model learned](https://arxiv.org/abs/1810.03292).
+- **If a map is blank,** it is uninformative. It does not mean that a feature is absent. See [Troubleshooting](https://docs.fgfm.dev/torch-cam/getting-started/troubleshooting/).
+<!-- --8<-- [end:heatmap-guide] -->
+
+### Choose a method and layer
+
+A CAM extractor wraps your model with [hooks](https://pytorch.org/tutorials/beginner/former_torchies/nnft_tutorial.html#forward-and-backward-function-hooks), functions that PyTorch calls during the forward and backward passes. You run your model as usual, and the extractor collects what it needs.
+
+- **Method:** replace `LayerCAM` with any extractor from the [documentation](https://docs.fgfm.dev/torch-cam/reference/methods/).
+- **Layer:** by default, the map comes from the last non-reduced convolutional layer. Pass `target_layer` to the constructor to use another one.
+
+### Save the evidence
+
+`explain()` runs the model, computes the maps and writes them to a folder with a machine-readable manifest:
 
 ```python
 from urllib.request import urlretrieve
@@ -124,91 +239,6 @@ values beside each decision's probability for a simple CAM-style display.
 See [Text decision models](https://docs.fgfm.dev/torch-cam/getting-started/text-decisions/) for masks, baselines,
 efficiency, the result contract, and Laya integration.
 
-### Setting your CAM
-
-TorchCAM leverages [PyTorch hooking mechanisms](https://pytorch.org/tutorials/beginner/former_torchies/nnft_tutorial.html#forward-and-backward-function-hooks) to seamlessly retrieve all required information to produce the class activation without additional efforts from the user. Each CAM object acts as a wrapper around your model.
-
-You can find the exhaustive list of supported CAM methods in the [documentation](https://docs.fgfm.dev/torch-cam/reference/methods/), then use it as follows:
-
-```python
-from torchvision.models import get_model, get_model_weights
-from torchcam.methods import LayerCAM
-
-# Define your model
-model = get_model("resnet18", weights=get_model_weights("resnet18").DEFAULT).eval()
-# Set your CAM extractor
-cam_extractor = LayerCAM(model)
-```
-
-*Please note that by default, the layer at which the CAM is retrieved is set to the last non-reduced convolutional layer. If you wish to investigate a specific layer, use the `target_layer` argument in the constructor.*
-
-### Retrieving the class activation map
-
-Once your CAM extractor is set, you only need to use your model to infer on your data as usual. If any additional information is required, the extractor will get it for you automatically.
-
-<!-- --8<-- [start:quickstart-input] -->
-```python
-from urllib.request import urlretrieve
-from torchvision.io import decode_image
-from torchvision.models import get_model, get_model_weights
-
-# Get a model and an image
-weights = get_model_weights("resnet18").DEFAULT
-model = get_model("resnet18", weights=weights).eval()
-preprocess = weights.transforms()
-urlretrieve("https://github.com/pytorch/hub/raw/master/images/dog.jpg", "dog.jpg")
-img = decode_image("dog.jpg")
-
-input_tensor = preprocess(img)
-```
-<!-- --8<-- [end:quickstart-input] -->
-
-Compute the class activation map:
-
-<!-- --8<-- [start:quickstart-cam] -->
-```python hl_lines="3 6"
-from torchcam.methods import LayerCAM
-
-with LayerCAM(model) as cam_extractor:
-  out = model(input_tensor.unsqueeze(0))
-  # Retrieve the CAM by passing the class index and the model output
-  activation_map = cam_extractor(out.squeeze(0).argmax().item(), out)
-```
-<!-- --8<-- [end:quickstart-cam] -->
-
-Here `class_idx` (the first argument) is the index in the model's output logits of the class you want to explain — `out.squeeze(0).argmax().item()` picks the top prediction, but you can pass any class index. The extractor returns one activation map per target layer.
-
-If you want to visualize your heatmap, you only need to cast the CAM to a numpy ndarray:
-
-```python
-import matplotlib.pyplot as plt
-# Visualize the raw CAM
-plt.imshow(activation_map[0].squeeze(0).numpy()); plt.axis('off'); plt.tight_layout(); plt.show()
-```
-
-![raw_heatmap](https://github.com/frgfm/torch-cam/releases/download/v0.1.2/raw_heatmap.png)
-
-Or if you wish to overlay it on your input image:
-
-<!-- --8<-- [start:quickstart-overlay] -->
-```python hl_lines="4 11"
-import matplotlib.pyplot as plt
-from torchvision.transforms.v2.functional import to_pil_image
-from torchvision.transforms.functional import center_crop, resize
-from torchcam.utils import overlay_mask
-
-# Use the same spatial transforms as inference, before normalization.
-model_image = center_crop(
-    resize(img, preprocess.resize_size, interpolation=preprocess.interpolation, antialias=preprocess.antialias),
-    preprocess.crop_size,
-)
-result = overlay_mask(to_pil_image(model_image), to_pil_image(activation_map[0].squeeze(0), mode='F'), alpha=0.5)
-plt.imshow(result); plt.axis('off'); plt.tight_layout(); plt.show()
-```
-<!-- --8<-- [end:quickstart-overlay] -->
-
-![overlayed_heatmap](https://github.com/frgfm/torch-cam/releases/download/v0.1.2/overlayed_heatmap.png)
-
 > [!TIP]
 > Using your own (non-torchvision) model, a Vision Transformer, 3D/video data, or batched inputs? Read the [**Advanced usage guide**](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/) — it also covers how to choose the right `target_layer` and CAM method.
 >
@@ -216,7 +246,7 @@ plt.imshow(result); plt.axis('off'); plt.tight_layout(); plt.show()
 
 ## Setup
 
-Python 3.11 or higher and [uv](https://docs.astral.sh/uv/)/[pip](https://pip.pypa.io/en/stable/installation/) are required to install TorchCAM. TorchCAM requires PyTorch 2.13 or higher within the 2.x series (`torch>=2.13,<3`), Pillow 13 or higher, and supports NumPy 1.26.4 and NumPy 2 (`numpy>=1.26.4,<3`). Use the matching torchvision release; PyTorch 2.13 pairs with torchvision 0.28. The PyTorch wheels at this floor support Apple Silicon on macOS 14 or later.
+Python 3.11 or higher and [uv](https://docs.astral.sh/uv/)/[pip](https://pip.pypa.io/en/stable/installation/) are required to install TorchCAM. Both versions below support NumPy 1.26.4 and NumPy 2 (`numpy>=1.26.4,<3`). Use the torchvision release that matches your PyTorch version. PyTorch publishes no Intel Mac wheels for the versions TorchCAM supports.
 
 ### Stable release
 
@@ -226,6 +256,8 @@ You can install the last stable release of the package using [pypi](https://pypi
 pip install torchcam
 ```
 
+Version 0.5.0 requires PyTorch 2.4.1 or higher (`torch>=2.4.1,<3`) and Pillow 9.3 or higher.
+
 ### Latest version
 
 Alternatively, if you wish to use the latest features of the project that haven't made their way to a release yet, you can install the package from source:
@@ -233,6 +265,8 @@ Alternatively, if you wish to use the latest features of the project that haven'
 ```shell
 pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"
 ```
+
+This version requires PyTorch 2.13 or higher (`torch>=2.13,<3`, paired with torchvision 0.28) and Pillow 13 or higher. On macOS, its PyTorch wheels need Apple Silicon and macOS 14 or later.
 
 
 ## CAM Zoo
@@ -255,8 +289,7 @@ This project is developed and maintained by [its author](#author), but the imple
 *Not sure which one to use? See [Choosing a CAM method](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/#choosing-a-cam-method).*
 
 <p align="center">
-    <a alt="wallaby_video_cam">
-        <img src="https://github.com/frgfm/torch-cam/releases/download/v0.2.0/video_example_wallaby.gif" /></a>
+    <img src="https://github.com/frgfm/torch-cam/releases/download/v0.2.0/video_example_wallaby.gif" alt="Animated video of a wallaby with a LayerCAM overlay on each frame.">
 </p>
 <p align="center">
     <em>Source: <a href="https://www.youtube.com/watch?v=hZJN5BzKfxk">YouTube video</a> (activation maps created by <a href="https://docs.fgfm.dev/torch-cam/reference/methods/#torchcam.methods.LayerCAM">Layer-CAM</a> with a pretrained <a href="https://pytorch.org/vision/stable/models.html#torchvision.models.resnet18">ResNet-18</a>)</em>
@@ -304,7 +337,7 @@ high-ranked regions reduces subject-token confidence more than masking low-ranke
 fractions. Gemma is skipped on CPUs without BF16 acceleration. Trusted deployments run it.
 The deployed version is available on [Hugging Face Spaces](https://huggingface.co/spaces/frgfm/torch-cam).
 
-![torchcam_demo](https://github.com/frgfm/torch-cam/releases/download/v0.2.0/torchcam_demo.png)
+![An earlier version of the TorchCAM demo, showing an input photo, its raw CAM and the overlay side by side, with model and CAM settings in a sidebar.](https://github.com/frgfm/torch-cam/releases/download/v0.2.0/torchcam_demo.png)
 
 ### Visualization script
 
@@ -314,7 +347,7 @@ An example script is provided for you to benchmark the heatmaps produced by mult
 python scripts/cam_example.py --arch resnet18 --class-idx 232 --rows 2
 ```
 
-![gradcam_sample](https://github.com/frgfm/torch-cam/releases/download/v0.3.1/example.png)
+![A border collie photo beside nine CAM heatmap overlays of it: CAM, GradCAM, GradCAMpp, SmoothGradCAMpp, ScoreCAM, SSCAM, ISCAM, XGradCAM and LayerCAM. Every method is strongest over the dog; SSCAM spreads widest.](https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example.jpg)
 
 *All script arguments can be checked using `python scripts/cam_example.py --help`*
 
@@ -405,6 +438,8 @@ Each notebook includes setup cells that pin a development snapshot with fixes af
 | [Vision Transformers](https://github.com/frgfm/notebooks/blob/main/torch-cam/vision_transformers.ipynb) | Explain a torchvision ViT with LeGrad and token-based GradCAM | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/vision_transformers.ipynb) |
 | [Latency benchmark](https://github.com/frgfm/notebooks/blob/main/torch-cam/latency_benchmark.ipynb) | Measure CAM extraction and end-to-end latency on your hardware | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/latency_benchmark.ipynb) |
 | [Performance benchmark](https://github.com/frgfm/notebooks/blob/main/torch-cam/performance_benchmark.ipynb) | Evaluate confidence and deletion/insertion faithfulness with an explicit baseline | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/performance_benchmark.ipynb) |
+| [Validation audit](https://github.com/frgfm/notebooks/blob/main/torch-cam/validation_audit.ipynb) | Check a fixed set of failures and successful controls, and save a report | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/validation_audit.ipynb) |
+| [Shortcut diagnosis and repair](https://github.com/frgfm/notebooks/blob/main/torch-cam/shortcut_repair.ipynb) | Train a model that relies on a shortcut, then test whether CAM-guided training repairs it | [Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/shortcut_repair.ipynb) |
 
 ## Author
 
