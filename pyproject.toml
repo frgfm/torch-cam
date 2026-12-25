@@ -66,6 +66,8 @@ docs = [
     # "termynal==0.13.1",
     # "mkdocs-swagger-ui-tag==0.7.2",
     "mkdocs-llmstxt==0.5.1",
+    "mkdocs-jupyter==0.26.3",  # Last release that supports Python 3.11.
+    "torchvision>=0.28.0,<1.0.0",  # Runs the notebooks.
 ]
 demo = [
     "streamlit>=1.61.0,<2.0.0",
@@ -109,6 +111,7 @@ ignore-folders = [".github"]
 line-length = 120
 target-version = "py311"
 preview = true
+extend-exclude = ["notebooks/*.ipynb"]
 
 [tool.ruff.lint]
 select = [  # https://docs.astral.sh/ruff/rules/

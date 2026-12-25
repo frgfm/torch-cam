@@ -23,7 +23,10 @@ jobs:
       - name: Build documentation
         env:
           UV_TORCH_BACKEND: cpu
+          UV_NO_SYNC: 'true'  # Otherwise uv run replaces CPU PyTorch with the CUDA build.
+          EXECUTE_NOTEBOOKS: 'true'
         run: |
+          uvx nbstripout==0.9.2 --verify notebooks/*.ipynb
           make install-docs
           make build-docs
       - name: Documentation sanity check

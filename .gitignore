@@ -76,6 +76,8 @@ target/
 
 # Jupyter Notebook
 .ipynb_checkpoints
+notebooks/performance-results/
+notebooks/latency_results.json
 
 # IPython
 profile_default/
