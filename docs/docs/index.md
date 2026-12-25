@@ -53,7 +53,7 @@ Display it:
 
 --8<-- "README.md:quickstart-overlay"
 
-![Two views of one LayerCAM result for a Samoyed photo. Left: the raw 7 by 7 map with a color scale from 0 to 1, strongest at row 2, column 2, in the upper left. Right: the map over the photo, with yellow on the dog's face.](img/heatmap.jpg)
+![Two views of one LayerCAM result for a Samoyed photo. Left: the raw 7 by 7 map with a color scale from 0 to 1, strongest at row 2, column 2, in the upper left. Right: the map over the photo, with red on the dog's face.](img/heatmap.jpg)
 
 ## How to read a heatmap
 
