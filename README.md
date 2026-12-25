@@ -131,10 +131,10 @@ model_image = center_crop(
     preprocess.crop_size,
 )
 cam = activation_map[0].squeeze(0)
-overlay = overlay_mask(to_pil_image(model_image), to_pil_image(cam, mode="F"), colormap="viridis", alpha=0.5)
+overlay = overlay_mask(to_pil_image(model_image), to_pil_image(cam, mode="F"), alpha=0.5)
 
 fig, (left, right) = plt.subplots(1, 2, figsize=(9, 4), layout="constrained")
-heatmap = left.imshow(cam.numpy(), cmap="viridis", vmin=0, vmax=1)
+heatmap = left.imshow(cam.numpy(), cmap="jet", vmin=0, vmax=1)
 fig.colorbar(heatmap, ax=left, label="Relative activation")
 left.set_title("Raw map")
 right.imshow(overlay)
@@ -146,12 +146,12 @@ plt.show()
 ```
 <!-- --8<-- [end:quickstart-overlay] -->
 
-![Two views of one LayerCAM result for a Samoyed photo. Left: the raw 7 by 7 map with a color scale from 0 to 1, strongest at row 2, column 2, in the upper left. Right: the map over the photo, with yellow on the dog's face.](https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/heatmap.jpg)
+![Two views of one LayerCAM result for a Samoyed photo. Left: the raw 7 by 7 map with a color scale from 0 to 1, strongest at row 2, column 2, in the upper left. Right: the map over the photo, with red on the dog's face.](https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/heatmap.jpg)
 
 ### How to read a heatmap
 
 <!-- --8<-- [start:heatmap-guide] -->
-- **Color:** in the example above, yellow is strongest and dark purple is weakest. Without a `colormap` argument, `overlay_mask` uses `jet`: red is strongest and blue is weakest.
+- **Color:** red is strongest and blue is weakest. For color-blind readers or black-and-white print, pass `colormap="viridis"` to `overlay_mask`: yellow is strongest and dark purple is weakest.
 - **Scale:** each map is scaled on its own from 0 to 1. The values are not probabilities. Do not compare colors between images, classes or methods.
 - **Detail:** the raw map is a coarse grid, here 7 by 7, stretched over the image. Its edges are not object outlines.
 - **Overlay:** `overlay_mask` squares the values before coloring them, so weak regions look weaker. Read values from the raw map.

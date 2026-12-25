@@ -216,7 +216,7 @@ def extract_cam(
 
 def colorize_cam(cam):
     array = cam.squeeze(0).numpy()
-    return Image.fromarray((255 * colormaps["viridis"](array)[..., :3]).astype("uint8"))
+    return Image.fromarray((255 * colormaps["jet"](array)[..., :3]).astype("uint8"))
 
 
 def image_bytes(image):
@@ -285,7 +285,6 @@ def compute_result(
     overlay_image = overlay_mask(
         model_input,
         to_pil_image(cam, mode="F"),
-        colormap="viridis",
         alpha=0.5,
     )
     file_stem = method_name.lower()
@@ -348,7 +347,7 @@ def render_comparison(selected_image):
         width="stretch",
     )
     st.caption(
-        "Yellow is strongest and dark purple is weakest. Colors are relative to this map, not probabilities or an object "
+        "Red is strongest and blue is weakest. Colors are relative to this map, not probabilities or an object "
         "mask. [How to read a heatmap](https://docs.fgfm.dev/torch-cam/#how-to-read-a-heatmap)"
     )
 
@@ -604,7 +603,7 @@ def vlm_page():
     cam = current_map["cam"]
     st.caption(f"{result['method']} · raw next-token probability {current_map['probability']:.1%}")
     st.caption(
-        "Image influence given the preceding caption tokens. Yellow is strongest and dark purple is weakest. "
+        "Image influence given the preceding caption tokens. Red is strongest and blue is weakest. "
         "Colors are relative, not probabilities or an object mask."
     )
     if not cam.any():
@@ -617,7 +616,7 @@ def vlm_page():
         (
             result["input_image"],
             colorize_cam(cam),
-            overlay_mask(result["input_image"], to_pil_image(cam, mode="F"), colormap="viridis", alpha=0.5),
+            overlay_mask(result["input_image"], to_pil_image(cam, mode="F"), alpha=0.5),
         ),
         strict=True,
     ):
