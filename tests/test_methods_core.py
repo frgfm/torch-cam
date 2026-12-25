@@ -299,6 +299,16 @@ def test_fuse_cams_uses_an_input_shape_and_warns_for_custom_shape():
     assert fused.shape == (1, 24, 24)
 
 
+def test_fuse_cams_interpolates_1d_maps_linearly():
+    cams = [torch.tensor([[0.0, 1.0]]), torch.tensor([[0.0, 0.1, 0.1, 0.0]])]
+    resized = torch.nn.functional.interpolate(cams[0].unsqueeze(1), (4,), mode="linear", align_corners=False)
+    expected = torch.maximum(resized.squeeze(1), cams[1])
+
+    fused = core._CAM.fuse_cams(cams)
+    assert fused.shape == (1, 4)
+    torch.testing.assert_close(fused, expected)
+
+
 @pytest.mark.parametrize("requires_grad", [False, True])
 @pytest.mark.parametrize("nonfinite", [False, True])
 @pytest.mark.parametrize("dtype", [torch.float32, torch.float64])
