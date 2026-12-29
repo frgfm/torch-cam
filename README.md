@@ -151,7 +151,7 @@ plt.show()
 ### How to read a heatmap
 
 <!-- --8<-- [start:heatmap-guide] -->
-- **Color:** red is strongest and blue is weakest. For color-blind readers or black-and-white print, pass `colormap="viridis"` to `overlay_mask`: yellow is strongest and dark purple is weakest.
+- **Color:** red is strongest and blue is weakest. For color-blind readers or black-and-white print, pass `colormap="viridis"` to `overlay_mask` and `cmap="viridis"` to `imshow`: yellow is strongest and dark purple is weakest.
 - **Scale:** each map is scaled on its own from 0 to 1. The values are not probabilities. Do not compare colors between images, classes or methods.
 - **Detail:** the raw map is a coarse grid, here 7 by 7, stretched over the image. Its edges are not object outlines.
 - **Overlay:** `overlay_mask` squares the values before coloring them, so weak regions look weaker. Read values from the raw map.
@@ -180,7 +180,7 @@ else:
 
 A CAM extractor wraps your model with [hooks](https://pytorch.org/tutorials/beginner/former_torchies/nnft_tutorial.html#forward-and-backward-function-hooks), functions that PyTorch calls during the forward and backward passes. You run your model as usual, and the extractor collects what it needs.
 
-- **Method:** replace `LayerCAM` with any extractor from the [documentation](https://docs.fgfm.dev/torch-cam/reference/methods/).
+- **Method:** replace `LayerCAM` with another method, such as `GradCAM` or `ScoreCAM`. Some methods need more arguments: `LeGrad` and `RefineCAM` need `target_layer`. See [Choosing a CAM method](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/#choosing-a-cam-method).
 - **Layer:** by default, the map comes from the last non-reduced convolutional layer. Pass `target_layer` to the constructor to use another one.
 
 ### Save the evidence
@@ -214,7 +214,7 @@ Pass `expected_class_idx` to compare the prediction with the class you expected.
 ### Explain a text decision
 
 Use your existing classifier and tokenizer; TorchCAM adds no Transformers or Laya dependency.
-`TokenAblation` and `TokenIG` are available in the development version (install from source below).
+`TokenAblation` and `TokenIG` are not in 0.5.0: install from source, as shown below.
 
 <!-- --8<-- [start:quickstart-text] -->
 ```python

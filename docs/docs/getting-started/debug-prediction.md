@@ -92,7 +92,7 @@ The bundle contains:
 - `class-<class_idx>-layer-<layer_idx>-heatmap.png`: an 8-bit grayscale heatmap;
 - `class-<class_idx>-layer-<layer_idx>-overlay.png`: an overlay in model-view coordinates.
 
-Overlays scale non-8-bit backgrounds to 0–255; constant backgrounds map to black. Use the saved input and NumPy maps for numeric inspection.
+Overlays scale non-8-bit backgrounds to 0–255; constant backgrounds map to black. TorchCAM 0.5.0 does not scale them, and high values wrap around: scale the pixels to 0–255 and save them as `RGB` or `L` first. Use the saved input and NumPy maps for numeric inspection.
 
 `manifest.json` is written last and marks completion. Schema 1 records `prediction`, optional `expected`, `classes` (scores and artifacts), `method`, `target_layers`, `model`, `input_shape`, `versions`, `image_size` (`[width, height]`), `input_image`, and `alpha`. Older bundles may omit `input_image` and `context`; their overlay alignment is unverified.
 

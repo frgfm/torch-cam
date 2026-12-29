@@ -9,8 +9,12 @@ want to use:
 | **Git (`main`)** | `pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"` | Unreleased changes matching this site. | PyTorch 2.13+, Pillow 13+ |
 
 These features are not in 0.5.0 and need the Git install: `EigenCAM`, `TAM`, `EntropyGradient`, `TokenAblation`,
-`TokenIG`, `DeletionInsertionMetric.evaluate()`, the `context` argument of `PredictionExplanation.save()`, and the
-`closed` property of extractors.
+`TokenIG`, `DeletionInsertionMetric.evaluate()`, the `output_fn` argument of both metrics, dictionary model outputs as
+`scores`, the `context` argument of `PredictionExplanation.save()`, and the `closed` property of extractors.
+
+Some results also differ without an error. In 0.5.0, `GradCAMpp` and `SmoothGradCAMpp` compute incorrect weights, which
+also affects `RefineCAM` because it uses `GradCAMpp` by default. The metrics also give the `logits_fn` scores to the CAM
+method instead of the raw model output.
 
 The development version requires PyTorch 2.13 or higher within the 2.x series and supports both NumPy 1.26.4
 and NumPy 2 (`numpy>=1.26.4,<3`). This floor includes fixes for

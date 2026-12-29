@@ -185,6 +185,11 @@ with LayerCAM(model) as cam_extractor:  # resolves to backbone.layer4 for DeepLa
     cams = cam_extractor(scores=output, targets=lambda sample: sample["out"][5][region_mask].mean())
 ```
 
+Version 0.5.0 selects unsuitable default layers for these detection and segmentation models, and rejects dictionaries.
+There, pass `"backbone.body.layer4"` to `GradCAM` for detection. For segmentation, use
+`LayerCAM(model, "backbone.layer4")`, `scores=output["out"]` and
+`targets=lambda sample: sample[5][region_mask].mean()`.
+
 For an embedding tensor shaped `(N, embedding_dim)`, the target can be its similarity to another embedding:
 
 ```python

@@ -51,7 +51,7 @@ result = explain(
 bundle = result.save("torchcam-explanation", image=model_image, alpha=0.5, context=run_context)
 ```
 
-On TorchCAM 0.5.0 (`importlib.metadata.version("torchcam")`), omit `context`: `save` raises `TypeError` on it. That release also does not save `input_image`. Still pass `model_image`, and give the context IDs in your report instead. Do not upgrade the owner's environment to work around this.
+On TorchCAM 0.5.0 (`importlib.metadata.version("torchcam")`), omit `context`: `save` raises `TypeError` on it. That release also does not save `input_image`, and its overlays are wrong for images that are not 8-bit: scale the pixels to 0–255 and pass an `RGB` or `L` image. Still pass `model_image`, and give the context IDs in your report instead. Do not upgrade the owner's environment to work around this.
 
 For a ViT, also pass `method=LeGrad` and the explicit blocks. Use a new output directory; `save` refuses to overwrite an existing one.
 
