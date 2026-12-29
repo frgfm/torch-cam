@@ -145,7 +145,9 @@ def main(args):
 
     # Homogenize number of elements in each row
     num_cols = math.ceil((len(cam_methods) + 1) / args.rows)
-    _, axes = plt.subplots(args.rows, num_cols, figsize=(6, 4), squeeze=False)
+    _, axes = plt.subplots(
+        args.rows, num_cols, figsize=(1.5 * num_cols, 1.8 * args.rows), squeeze=False, layout="constrained"
+    )
     # Display input
     ax = axes.flat[0]
     ax.imshow(model_view)
@@ -168,14 +170,13 @@ def main(args):
         ax = axes.flat[idx]
 
         ax.imshow(result)
-        ax.set_title(f"{name}: {'class-independent' if name == 'EigenCAM' else class_name}", size=8)
+        ax.set_title(f"{name}\n{'class-independent' if name == 'EigenCAM' else class_name}", size=8)
 
     for ax in axes.flat:
         ax.axis("off")
 
-    plt.tight_layout()
     if args.savefig:
-        plt.savefig(args.savefig, dpi=200, transparent=True, bbox_inches="tight", pad_inches=0)
+        plt.savefig(args.savefig, dpi=200, transparent=True, bbox_inches="tight", pad_inches=0.1)
     if not args.noblock:
         plt.show()
 
