@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "torchcam"
-version = "0.6.0.dev0"
+version = "0.6.0"
 description = "Class activation maps for PyTorch vision models (classifiers, detectors, segmenters, VLMs) and input-token attribution for text decision classifiers"
 authors = [
     {name = "François-Guillaume Fernandez", email = "fg-feedback@protonmail.com"}

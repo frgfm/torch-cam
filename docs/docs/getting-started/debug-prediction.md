@@ -6,8 +6,6 @@ TorchCAM deliberately does not load models, checkpoints, labels, or preprocessin
 
 Run the [prediction debugging notebook](../notebooks/debug_prediction.ipynb) ([Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/debug_prediction.ipynb)) to compare classes, visualize overlays, and inspect a saved evidence bundle.
 
-On TorchCAM 0.5.0, call `result.save(directory, model_image)` without `context`: that release rejects the argument and does not save `input_image`. Both need the [Git install](installation.md). The notebook installs `main`, so it uses both.
-
 ## CNN example
 
 This complete example uses automatic CNN target-layer resolution and writes predicted-versus-expected evidence:
@@ -37,7 +35,7 @@ result = explain(
     class_names=class_names,
 )
 context = {"checkpoint_id": weights.url, "sample_id": "surprising.jpg"}
-result.save("torchcam-explanation", model_image, context=context)  # omit context on 0.5.0
+result.save("torchcam-explanation", model_image, context=context)
 ```
 
 The default method is [`GradCAM`][torchcam.methods.GradCAM]. If automatic target resolution is unsuitable for a custom CNN, pass the repository's feature layer, such as `target_layer="backbone.layer4"`.
@@ -92,7 +90,7 @@ The bundle contains:
 - `class-<class_idx>-layer-<layer_idx>-heatmap.png`: an 8-bit grayscale heatmap;
 - `class-<class_idx>-layer-<layer_idx>-overlay.png`: an overlay in model-view coordinates.
 
-Overlays scale non-8-bit backgrounds to 0–255; constant backgrounds map to black. TorchCAM 0.5.0 does not scale them, and high values wrap around: scale the pixels to 0–255 and save them as `RGB` or `L` first. Use the saved input and NumPy maps for numeric inspection.
+Overlays scale non-8-bit backgrounds to 0–255; constant backgrounds map to black. Use the saved input and NumPy maps for numeric inspection.
 
 `manifest.json` is written last and marks completion. Schema 1 records `prediction`, optional `expected`, `classes` (scores and artifacts), `method`, `target_layers`, `model`, `input_shape`, `versions`, `image_size` (`[width, height]`), `input_image`, and `alpha`. Older bundles may omit `input_image` and `context`; their overlay alignment is unverified.
 

@@ -2,7 +2,18 @@
 
 Release notes are published on [GitHub Releases](https://github.com/frgfm/torch-cam/releases).
 
-## Unreleased
+## v0.6.0 (2026-12-30)
+
+Release note: [v0.6.0](https://github.com/frgfm/torch-cam/releases/tag/v0.6.0)
+
+Added explanations beyond image classifiers: `TAM` and `EntropyGradient` for vision-language models, `TokenAblation`
+and `TokenIG` for text classifiers. Automatic layer selection and dictionary outputs now support torchvision detection
+and segmentation models.
+
+`GradCAMpp` and `SmoothGradCAMpp` weights are corrected, so their maps change, as do `RefineCAM` maps by default.
+Metrics compute CAMs from the raw model output instead of the `logits_fn` scores, so their results can change.
+
+Fixed half-precision errors and `NaN` maps, fusion of 1D CAMs, and `overlay_mask` colors for 8-bit and 16-bit masks.
 
 Caller-hook failures invalidate CAM captures, and recursive model calls are tracked as one outer invocation.
 

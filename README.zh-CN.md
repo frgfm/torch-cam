@@ -142,7 +142,7 @@ plt.imshow(result); plt.axis('off'); plt.tight_layout(); plt.show()
 
 ## 安装
 
-安装 TorchCAM 需要 Python 3.11 或更高版本，以及 [uv](https://docs.astral.sh/uv/) 或 [pip](https://pip.pypa.io/en/stable/installation/)。以下两个版本均支持 NumPy 1.26.4 和 NumPy 2（`numpy>=1.26.4,<3`）。请使用与 PyTorch 版本对应的 torchvision。对于 TorchCAM 支持的版本，PyTorch 均不提供 Intel Mac 预编译包。
+安装 TorchCAM 需要 Python 3.11 或更高版本，以及 [uv](https://docs.astral.sh/uv/) 或 [pip](https://pip.pypa.io/en/stable/installation/)。TorchCAM 要求 PyTorch 2.13 或更高版本（`torch>=2.13,<3`，对应 torchvision 0.28）、Pillow 13 或更高版本，以及 NumPy 1.26.4 或 NumPy 2（`numpy>=1.26.4,<3`）。在 macOS 上，PyTorch 预编译包要求 Apple Silicon 及 macOS 14 或更高版本。
 
 ### 稳定版本
 
@@ -152,8 +152,6 @@ plt.imshow(result); plt.axis('off'); plt.tight_layout(); plt.show()
 pip install torchcam torchvision
 ```
 
-0.5.0 版本要求 PyTorch 2.4.1 或更高版本（`torch>=2.4.1,<3`）和 Pillow 9.3 或更高版本。
-
 ### 最新开发版本
 
 如果想使用尚未发布的最新功能，可以从源码安装：
@@ -161,8 +159,6 @@ pip install torchcam torchvision
 ```shell
 pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"
 ```
-
-此版本要求 PyTorch 2.13 或更高版本（`torch>=2.13,<3`，对应 torchvision 0.28）和 Pillow 13 或更高版本。在 macOS 上，其 PyTorch 预编译包要求 Apple Silicon 及 macOS 14 或更高版本。
 
 
 ## CAM 方法一览

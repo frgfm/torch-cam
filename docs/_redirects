@@ -1,2 +1,6 @@
 # Pull request previews open at the root
 / /torch-cam/ 302
+# Links from the PyPI pages of 0.4.1 and older
+/torch-cam/methods.html /torch-cam/reference/methods/ 301
+/torch-cam/latest/methods.html /torch-cam/reference/methods/ 301
+/torch-cam/latest/changelog.html /torch-cam/notes/changelog/ 301
