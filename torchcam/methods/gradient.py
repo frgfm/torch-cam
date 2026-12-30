@@ -343,10 +343,13 @@ class SmoothGradCAMpp(_GradCAM):
         grad_1 = [torch.zeros_like(act, dtype=torch.promote_types(act.dtype, torch.float32)) for act in hook_a]
         grad_2 = [torch.zeros_like(grad) for grad in grad_1]
         grad_3 = [torch.zeros_like(grad) for grad in grad_1]
+        # Integer inputs need floating-point noise to require gradients
+        noise_dtype = initial_input.dtype if initial_input.is_floating_point() else None
         # Perform the operations N times
         for _idx in range(self.num_samples):
             # Add noise
-            noisy_input = initial_input + self._distrib.sample(initial_input.size()).to(initial_input)
+            noise = self._distrib.sample(initial_input.size()).to(device=initial_input.device, dtype=noise_dtype)
+            noisy_input = initial_input + noise
             noisy_input.requires_grad_(True)
             # Forward & Backward
             out = self.model(noisy_input)

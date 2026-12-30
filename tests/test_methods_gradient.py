@@ -605,3 +605,14 @@ def test_smoothgradcampp_half_precision(dtype):
     with gradient.SmoothGradCAMpp(model, "2", num_samples=2) as extractor:
         scores = model(torch.rand((1, 3, 8, 8), dtype=dtype))
         _verify_cam(extractor(0, scores)[0], (1, 8, 8))
+
+
+def test_smoothgradcampp_integer_input():
+    class _Uint8Model(nn.Sequential):
+        def forward(self, x):
+            return super().forward(x.float() / 255)
+
+    model = _Uint8Model(*_tiny_model())
+    with gradient.SmoothGradCAMpp(model, "2", num_samples=2) as extractor:
+        scores = model(torch.randint(0, 256, (1, 3, 8, 8), dtype=torch.uint8))
+        _verify_cam(extractor(0, scores)[0], (1, 8, 8))
