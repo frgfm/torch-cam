@@ -87,7 +87,6 @@ jobs:
           python -m pytest "$GITHUB_WORKSPACE/tests" --import-mode=importlib --no-cov
 
   code-quality:
-    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -146,13 +145,13 @@ jobs:
           name: release-distributions
           if-no-files-found: error
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+        if: github.event_name != 'release'  # Codecov must not block publishing
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           flags: unittests
           files: ./coverage.xml
           disable_search: true
-          # A Codecov outage must not block publishing.
-          fail_ci_if_error: ${{ github.event_name != 'release' }}
+          fail_ci_if_error: true
 
   publish:
     if: github.event_name == 'release'

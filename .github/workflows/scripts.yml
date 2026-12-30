@@ -44,6 +44,11 @@ jobs:
           python scripts/eval_latency.py ScoreCAM --arch mobilenet_v3_small --weights none --size 64 --it 1 --warmup 0 --repeat 1 --output score.json
       - name: Flip reliance
         run: python scripts/flip_reliance_example.py controlled-flip
+      - name: Check that every output exists
+        run: |
+          for output in cnn.png vit.png latency.json score.json controlled-flip/controlled-check.json; do
+            test -s "$output"
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: scripts-results
