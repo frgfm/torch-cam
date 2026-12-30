@@ -18,7 +18,7 @@ from PIL import Image
 from torchvision.models import get_model, get_model_weights
 from torchvision.models.swin_transformer import SwinTransformer
 from torchvision.models.vision_transformer import VisionTransformer
-from torchvision.transforms.functional import center_crop, resize, to_pil_image, to_tensor
+from torchvision.transforms.functional import center_crop, normalize, resize, to_pil_image, to_tensor
 
 from torchcam import methods
 
@@ -119,13 +119,17 @@ def main(args):
     preprocess = weights.transforms()
 
     # Preprocess image
-    img_tensor = preprocess(to_tensor(pil_img)).to(device=device)
+    resize_image = partial(resize, interpolation=preprocess.interpolation, antialias=preprocess.antialias)
+    if args.full_image:
+        # Squash the whole image into the model's square input, so the maps cover all of it.
+        model_view = pil_img
+        squashed = to_tensor(resize_image(pil_img, preprocess.crop_size * 2))
+        img_tensor = normalize(squashed, preprocess.mean, preprocess.std).to(device=device)
+    else:
+        # Retain the model's resize/crop for overlays.
+        model_view = center_crop(resize_image(pil_img, preprocess.resize_size), preprocess.crop_size)
+        img_tensor = preprocess(to_tensor(pil_img)).to(device=device)
     img_tensor.requires_grad_(True)
-    # Retain the model's resize/crop for overlays.
-    model_view = center_crop(
-        resize(pil_img, preprocess.resize_size, interpolation=preprocess.interpolation, antialias=preprocess.antialias),
-        preprocess.crop_size,
-    )
 
     cam_methods = args.method or (
         ["GradCAM"]
@@ -145,8 +149,9 @@ def main(args):
 
     # Homogenize number of elements in each row
     num_cols = math.ceil((len(cam_methods) + 1) / args.rows)
+    row_height = 1.5 * model_view.height / model_view.width + 0.3
     _, axes = plt.subplots(
-        args.rows, num_cols, figsize=(1.5 * num_cols, 1.8 * args.rows), squeeze=False, layout="constrained"
+        args.rows, num_cols, figsize=(1.5 * num_cols, row_height * args.rows), squeeze=False, layout="constrained"
     )
     # Display input
     ax = axes.flat[0]
@@ -194,6 +199,7 @@ def _build_parser():
         default="https://www.woopets.fr/assets/races/000/066/big-portrait/border-collie.jpg",
         help="The image to extract CAM from",
     )
+    parser.add_argument("--full-image", action="store_true", help="Squash the whole image instead of cropping it")
     parser.add_argument("--class-idx", type=int, default=None, help="Class index to inspect (defaults to prediction)")
     parser.add_argument(
         "--device",

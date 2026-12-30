@@ -350,7 +350,7 @@ The deployed version is available on [Hugging Face Spaces](https://huggingface.c
 An example script is provided for you to benchmark the heatmaps produced by multiple CAM approaches on the same image:
 
 ```shell
-python scripts/cam_example.py --arch resnet18 --class-idx 232 --rows 2
+python scripts/cam_example.py --arch resnet18 --class-idx 232 --rows 2 --full-image
 ```
 
 <picture>

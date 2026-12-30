@@ -224,7 +224,7 @@ streamlit run demo/app.py
 项目提供了一个示例脚本，用于在同一张图片上比较多种 CAM 方法生成的热力图：
 
 ```shell
-python scripts/cam_example.py --arch resnet18 --class-idx 232 --rows 2
+python scripts/cam_example.py --arch resnet18 --class-idx 232 --rows 2 --full-image
 ```
 
 <picture>
