@@ -616,3 +616,22 @@ def test_smoothgradcampp_integer_input():
     with gradient.SmoothGradCAMpp(model, "2", num_samples=2) as extractor:
         scores = model(torch.randint(0, 256, (1, 3, 8, 8), dtype=torch.uint8))
         _verify_cam(extractor(0, scores)[0], (1, 8, 8))
+
+
+@pytest.mark.parametrize(
+    ("activation", "coefficient", "expected"),
+    [
+        (0.0, 1.0, 0.0),  # epsilon rounds to zero in float16
+        (256.0, 1024.0, 256.0),  # activation-gradient products overflow
+        (16384.0, 1.0, 0.25),  # activation sum overflows
+    ],
+)
+def test_xgradcam_float16_weights(activation, coefficient, expected):
+    model = nn.Sequential(nn.Identity(), nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(2, 1, bias=False)).half()
+    nn.init.constant_(model[3].weight, coefficient)
+    # Opposite channels keep the score finite
+    model[3].weight.data[0, 1] *= -1
+    input_tensor = torch.full((1, 2, 2, 2), activation, dtype=torch.float16, requires_grad=True)
+    with gradient.XGradCAM(model, "0") as extractor:
+        weights = extractor._get_weights(0, model(input_tensor))[0]
+    torch.testing.assert_close(weights.float(), torch.tensor([[expected, -expected]]))

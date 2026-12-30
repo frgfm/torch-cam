@@ -434,9 +434,11 @@ class XGradCAM(_GradCAM):
 
         hook_a = cast(list[Tensor], self.hook_a)
         hook_g = cast(list[Tensor], self.hook_g)
+        # Half precision overflows the sums and rounds epsilon to zero
+        activations = [act.to(dtype=torch.promote_types(act.dtype, torch.float32)) for act in hook_a]
         return [
             (grad * act).flatten(2).sum(-1) / act.flatten(2).sum(-1).add(eps)
-            for act, grad in zip(hook_a, hook_g, strict=True)
+            for act, grad in zip(activations, hook_g, strict=True)
         ]
 
 
