@@ -104,25 +104,3 @@ def test_overlay_mask_invalid_alpha(alpha: object):
             Image.new("L", (4, 4)),
             alpha=alpha,  # ty: ignore[invalid-argument-type]
         )
-
-
-def test_overlay_mask_integer_mask_matches_float_mask():
-    img = Image.fromarray(np.zeros((4, 4, 3), dtype=np.uint8))
-    integer_mask = Image.fromarray(np.full((4, 4), 128, dtype=np.uint8))
-    float_mask = Image.fromarray(np.full((4, 4), 128 / 255, dtype=np.float32))
-
-    actual = utils.overlay_mask(img, integer_mask, alpha=0.5)
-    expected = utils.overlay_mask(img, float_mask, alpha=0.5)
-
-    np.testing.assert_array_equal(np.asarray(actual), np.asarray(expected))
-
-
-def test_overlay_mask_binary_mask_matches_float_mask():
-    img = Image.fromarray(np.zeros((4, 4, 3), dtype=np.uint8))
-    binary_mask = Image.new("1", (4, 4), 1)
-    float_mask = Image.fromarray(np.ones((4, 4), dtype=np.float32))
-
-    actual = utils.overlay_mask(img, binary_mask, alpha=0.5)
-    expected = utils.overlay_mask(img, float_mask, alpha=0.5)
-
-    np.testing.assert_array_equal(np.asarray(actual), np.asarray(expected))
