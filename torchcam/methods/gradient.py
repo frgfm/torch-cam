@@ -346,7 +346,7 @@ class SmoothGradCAMpp(_GradCAM):
         # Perform the operations N times
         for _idx in range(self.num_samples):
             # Add noise
-            noisy_input = initial_input + self._distrib.sample(initial_input.size()).to(device=initial_input.device)
+            noisy_input = initial_input + self._distrib.sample(initial_input.size()).to(initial_input)
             noisy_input.requires_grad_(True)
             # Forward & Backward
             out = self.model(noisy_input)
