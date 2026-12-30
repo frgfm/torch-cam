@@ -316,7 +316,7 @@ python scripts/eval_latency.py SmoothGradCAMpp
 | [效果评测](https://docs.fgfm.dev/torch-cam/notebooks/performance_benchmark/) | 指定基线，评估置信度指标和删除/插入忠实度指标 | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/performance_benchmark.ipynb) |
 | [延迟评测](https://docs.fgfm.dev/torch-cam/notebooks/latency_benchmark/) | 在自己的硬件上测量 CAM 提取延迟和端到端延迟 | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/latency_benchmark.ipynb) |
 | [验证集审查](https://docs.fgfm.dev/torch-cam/notebooks/validation_audit/) | 检查一组固定的失败样本和成功对照样本，并保存报告 | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/validation_audit.ipynb) |
-| [捷径诊断与修复](https://docs.fgfm.dev/torch-cam/notebooks/shortcut_repair/) | 训练一个依赖捷径特征的模型，并检验 CAM 引导训练能否修复它 | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/shortcut_repair.ipynb) |
+| [捷径诊断与修复](https://docs.fgfm.dev/torch-cam/notebooks/shortcut_repair/) | 检验 CAM 能否发现训练数据中的捷径特征，以及 CAM 引导训练是否有帮助（未发现改进） | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/shortcut_repair.ipynb) |
 
 ### 社区教程
 

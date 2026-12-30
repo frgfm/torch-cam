@@ -95,7 +95,7 @@ plugins:
   # termynal:
   mkdocs-jupyter:
     include: [notebooks/*.ipynb]
-    # CI runs the notebooks and fails on errors; local builds skip this for speed.
+    # The docs CI job runs the notebooks and fails on errors; other builds show the saved results.
     execute: !ENV [EXECUTE_NOTEBOOKS, false]
     allow_errors: false
     # The cache key ignores the library code, so cached results would hide regressions.

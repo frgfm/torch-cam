@@ -449,7 +449,7 @@ They live in [`notebooks/`](https://github.com/frgfm/torch-cam/tree/main/noteboo
 | [Performance benchmark](https://docs.fgfm.dev/torch-cam/notebooks/performance_benchmark/) | Evaluate confidence and deletion/insertion faithfulness with an explicit baseline | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/performance_benchmark.ipynb) |
 | [Latency benchmark](https://docs.fgfm.dev/torch-cam/notebooks/latency_benchmark/) | Measure CAM extraction and end-to-end latency on your hardware | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/latency_benchmark.ipynb) |
 | [Validation audit](https://docs.fgfm.dev/torch-cam/notebooks/validation_audit/) | Check a fixed set of failures and successful controls, and save a report | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/validation_audit.ipynb) |
-| [Shortcut diagnosis and repair](https://docs.fgfm.dev/torch-cam/notebooks/shortcut_repair/) | Train a model that relies on a shortcut, then test whether CAM-guided training repairs it | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/shortcut_repair.ipynb) |
+| [Shortcut diagnosis and repair](https://docs.fgfm.dev/torch-cam/notebooks/shortcut_repair/) | Test whether CAMs can find a shortcut in the training data and whether CAM-guided training helps (no benefit found) | [Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/shortcut_repair.ipynb) |
 <!-- --8<-- [end:notebooks] -->
 
 ## Author
