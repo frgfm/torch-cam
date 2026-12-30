@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 584" role="img" aria-labelledby="title desc">
   <title id="title">How Average Drop and Increase in Confidence evaluate a CAM</title>
   <desc id="desc">The classifier scores the selected class on the original input and again on an input multiplied by its resized class activation map. Average Drop measures the relative confidence decrease, while Increase in Confidence records how often the masked input raises confidence.</desc>
   <style>
@@ -54,7 +54,7 @@
     </marker>
   </defs>
 
-  <text class="title" x="20" y="38">Does the CAM preserve the class evidence?</text>
+  <text class="title" x="20" y="38">Does the CAM keep class evidence?</text>
   <text class="small" x="20" y="65">Compare one selected class on the original and CAM-masked inputs</text>
 
   <text class="label" x="20" y="108">Original input</text>
@@ -64,16 +64,16 @@
     <circle class="accent-fill" cx="28" cy="24" r="10" opacity=".75"/>
     <path d="M11 62 L38 34 L57 50 L72 31 L90 62" style="fill:#f7e8ef;fill:var(--brand-soft);stroke:#850040;stroke:var(--brand)" stroke-width="2"/>
   </g>
-  <path class="arrow" d="M170 175 H213"/>
-  <rect class="panel" x="215" y="135" width="150" height="80" rx="10"/>
+  <path class="arrow" d="M170 175 H196"/>
+  <rect class="panel" x="198" y="135" width="184" height="80" rx="10"/>
   <text class="label" x="290" y="169" text-anchor="middle">Classifier</text>
   <text class="small" x="290" y="195" text-anchor="middle">same model + class</text>
-  <path class="brand-arrow" d="M365 175 H408"/>
+  <path class="brand-arrow" d="M382 175 H408"/>
   <rect class="brand-panel" x="410" y="135" width="210" height="80" rx="10"/>
   <text class="small" x="515" y="163" text-anchor="middle">baseline confidence</text>
   <text class="mono" x="515" y="195" text-anchor="middle">p</text>
 
-  <text class="label" x="20" y="268">CAM-masked input</text>
+  <text class="label" x="20" y="268">CAM-masked input <tspan class="small" style="font-weight:400">= input × CAM</tspan></text>
   <rect class="accent-panel" x="20" y="284" width="150" height="102" rx="10"/>
   <g transform="translate(47 300)">
     <rect width="96" height="68" rx="5" style="fill:#ffffff;fill:var(--surface-strong);stroke:#007784;stroke:var(--accent)" stroke-width="1.5"/>
@@ -94,25 +94,26 @@
     <rect class="brand-fill" x="48" y="51" width="24" height="17" opacity=".3"/>
     <rect class="accent-fill" x="72" y="51" width="24" height="17" opacity=".1"/>
   </g>
-  <text class="small" x="95" y="377" text-anchor="middle">input × CAM</text>
-  <path class="arrow" d="M170 335 H213"/>
-  <rect class="panel" x="215" y="295" width="150" height="80" rx="10"/>
+  <path class="arrow" d="M170 335 H196"/>
+  <rect class="panel" x="198" y="295" width="184" height="80" rx="10"/>
   <text class="label" x="290" y="329" text-anchor="middle">Classifier</text>
   <text class="small" x="290" y="355" text-anchor="middle">same model + class</text>
-  <path class="accent-arrow" d="M365 335 H408"/>
+  <path class="accent-arrow" d="M382 335 H408"/>
   <rect class="accent-panel" x="410" y="295" width="210" height="80" rx="10"/>
   <text class="small" x="515" y="323" text-anchor="middle">masked confidence</text>
   <text class="mono" x="515" y="355" text-anchor="middle">p_CAM</text>
 
   <text class="small" x="320" y="415" text-anchor="middle">Compare p and p_CAM over the dataset</text>
 
-  <rect class="brand-panel" x="20" y="432" width="290" height="108" rx="10"/>
+  <rect class="brand-panel" x="20" y="432" width="290" height="132" rx="10"/>
   <text class="label" x="165" y="464" text-anchor="middle">Average Drop ↓</text>
   <text class="mono" x="165" y="496" text-anchor="middle">max(0, p − p_CAM) / p</text>
-  <text class="small" x="165" y="525" text-anchor="middle">mean relative decrease · lower is better</text>
+  <text class="small" x="165" y="525" text-anchor="middle">mean relative decrease</text>
+  <text class="small" x="165" y="548" text-anchor="middle">lower is better</text>
 
-  <rect class="accent-panel" x="330" y="432" width="290" height="108" rx="10"/>
+  <rect class="accent-panel" x="330" y="432" width="290" height="132" rx="10"/>
   <text class="label" x="475" y="464" text-anchor="middle">Increase in Confidence ↑</text>
   <text class="mono" x="475" y="496" text-anchor="middle">1 when p_CAM &gt; p</text>
-  <text class="small" x="475" y="525" text-anchor="middle">dataset frequency · higher is better</text>
+  <text class="small" x="475" y="525" text-anchor="middle">dataset frequency</text>
+  <text class="small" x="475" y="548" text-anchor="middle">higher is better</text>
 </svg>

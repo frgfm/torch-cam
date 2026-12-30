@@ -346,6 +346,10 @@ def render_comparison(selected_image):
         mime="image/png",
         width="stretch",
     )
+    st.caption(
+        "Red is strongest and blue is weakest. Colors are relative to this map, not probabilities or an object "
+        "mask. [How to read a heatmap](https://docs.fgfm.dev/torch-cam/#how-to-read-a-heatmap)"
+    )
 
 
 def image_page():
@@ -599,7 +603,8 @@ def vlm_page():
     cam = current_map["cam"]
     st.caption(f"{result['method']} · raw next-token probability {current_map['probability']:.1%}")
     st.caption(
-        "Image influence given the preceding caption tokens. Colors are relative, not probabilities or an object mask."
+        "Image influence given the preceding caption tokens. Red is strongest and blue is weakest. "
+        "Colors are relative, not probabilities or an object mask."
     )
     if not cam.any():
         st.info("The model has no positive visual attribution for this token. Try another caption token.")
@@ -630,6 +635,7 @@ def main():
     st.html("<style>.st-key-raw-cam img { image-rendering: pixelated; }</style>")
     st.title("TorchCAM Explorer")
     st.caption("Explore what supports a model's output: image regions, visual tokens, or text tokens.")
+    st.caption("Do not enter sensitive or personal data, such as patient images. This app may run on a public server.")
     # Keep editable controls alive while their tab is not rendered; uploaders cannot be assigned through session state.
     for key in tuple(st.session_state):
         if key.startswith(("image-", "target-layers-", "decision-", "ticket-")) or key in {"vlm-model", "vlm-token"}:

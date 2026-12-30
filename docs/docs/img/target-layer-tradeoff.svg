@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 465" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 488" role="img" aria-labelledby="title desc">
   <title id="title">Choosing a convolutional target layer</title>
   <desc id="desc">Earlier convolutional layers retain fine spatial detail but weak class semantics. Later layers become coarser and more class-specific. The usual default is the last convolution before global pooling because pooling and the classifier no longer provide a spatial grid.</desc>
   <style>
@@ -63,8 +63,8 @@
 
   <path class="accent-arrow" d="M305 78 H38"/>
   <text class="label" x="168" y="69" text-anchor="middle" style="fill:#007784;fill:var(--accent)">more spatial detail</text>
-  <path class="brand-arrow" d="M335 78 H602"/>
-  <text class="label" x="470" y="69" text-anchor="middle" style="fill:#850040;fill:var(--brand)">more class specificity</text>
+  <path class="brand-arrow" d="M335 78 H642"/>
+  <text class="label" x="488" y="69" text-anchor="middle" style="fill:#850040;fill:var(--brand)">more class specificity</text>
 
   <rect class="panel" x="20" y="116" width="150" height="274" rx="10"/>
   <text class="label" x="95" y="148" text-anchor="middle">Early conv</text>
@@ -76,7 +76,7 @@
   <rect x="71" y="250" width="12" height="12" style="fill:#850040;fill:var(--brand)" opacity=".55"/>
   <text class="small" x="95" y="317" text-anchor="middle">fine grid</text>
   <text class="small" x="95" y="343" text-anchor="middle">edges, texture</text>
-  <text class="small" x="95" y="369" text-anchor="middle">weak class signal</text>
+  <text class="small" x="95" y="369" text-anchor="middle">weak semantics</text>
 
   <path class="arrow" d="M170 251 H197"/>
 
@@ -89,34 +89,34 @@
   <rect x="287" y="238" width="24" height="24" style="fill:#850040;fill:var(--brand)" opacity=".48"/>
   <text class="small" x="275" y="317" text-anchor="middle">balanced grid</text>
   <text class="small" x="275" y="343" text-anchor="middle">object parts</text>
-  <text class="small" x="275" y="369" text-anchor="middle">stronger semantics</text>
+  <text class="small" x="275" y="369" text-anchor="middle">more semantics</text>
 
   <path class="arrow" d="M350 251 H377"/>
 
   <rect class="selected" x="380" y="104" width="150" height="298" rx="10"/>
-  <rect x="395" y="116" width="120" height="28" rx="14" style="fill:#850040;fill:var(--brand)"/>
+  <rect x="389" y="116" width="132" height="28" rx="14" style="fill:#850040;fill:var(--brand)"/>
   <text x="455" y="135" text-anchor="middle" style="fill:#ffffff;fill:var(--surface-strong);font-size:12px;font-weight:700">USUAL DEFAULT</text>
   <text class="label" x="455" y="171" text-anchor="middle">Final conv</text>
   <rect class="panel-strong" x="395" y="188" width="120" height="120" rx="5"/>
   <rect x="395" y="188" width="120" height="120" rx="5" fill="url(#coarse-grid)"/>
   <rect x="443" y="236" width="48" height="48" style="fill:#850040;fill:var(--brand)" opacity=".78"/>
   <text class="small" x="455" y="337" text-anchor="middle">coarse grid</text>
-  <text class="small" x="455" y="363" text-anchor="middle">class-discriminative</text>
+  <text class="small" x="455" y="363" text-anchor="middle">class-specific</text>
   <text class="small" x="455" y="389" text-anchor="middle">localization</text>
 
   <path class="arrow" d="M530 251 H554"/>
 
-  <rect class="panel" x="556" y="116" width="64" height="274" rx="10"/>
-  <circle cx="588" cy="194" r="23" style="fill:#ffffff;fill:var(--surface-strong);stroke:#87919e;stroke:var(--line)" stroke-width="1.5"/>
-  <text class="small" x="588" y="188" text-anchor="middle">global</text>
-  <text class="small" x="588" y="207" text-anchor="middle">pool</text>
-  <path class="arrow" d="M588 218 V248"/>
-  <rect class="panel-strong" x="567" y="251" width="42" height="58" rx="6"/>
-  <text class="small" x="588" y="275" text-anchor="middle">class</text>
-  <text class="small" x="588" y="295" text-anchor="middle">head</text>
-  <text class="small" x="588" y="339" text-anchor="middle">no</text>
-  <text class="small" x="588" y="360" text-anchor="middle">spatial</text>
-  <text class="small" x="588" y="381" text-anchor="middle">grid</text>
+  <rect class="panel" x="556" y="116" width="104" height="274" rx="10"/>
+  <rect class="panel-strong" x="566" y="150" width="84" height="56" rx="28"/>
+  <text class="small" x="608" y="174" text-anchor="middle">global</text>
+  <text class="small" x="608" y="194" text-anchor="middle">pool</text>
+  <path class="arrow" d="M608 206 V228"/>
+  <rect class="panel-strong" x="566" y="230" width="84" height="56" rx="6"/>
+  <text class="small" x="608" y="254" text-anchor="middle">class</text>
+  <text class="small" x="608" y="274" text-anchor="middle">head</text>
+  <text class="small" x="608" y="343" text-anchor="middle">no spatial</text>
+  <text class="small" x="608" y="369" text-anchor="middle">grid</text>
 
-  <text class="small" x="320" y="442" text-anchor="middle">Choose a spatial layer; pooling and the classifier have already discarded location.</text>
+  <text class="small" x="340" y="442" text-anchor="middle">Choose a spatial layer: pooling and the classifier</text>
+  <text class="small" x="340" y="466" text-anchor="middle">have already discarded location.</text>
 </svg>
