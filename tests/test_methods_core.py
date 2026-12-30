@@ -286,6 +286,9 @@ def test_fuse_cams():
     assert cam.ndim == cams[0].ndim
     assert cam.shape == (1, 16, 16)
 
+    cam = core._CAM.fuse_cams([torch.tensor([[0.0, 1.0]]), torch.zeros((1, 4))])
+    assert torch.allclose(cam, torch.tensor([[0.0, 0.25, 0.75, 1.0]]))
+
 
 def test_fuse_cams_uses_an_input_shape_and_warns_for_custom_shape():
     cams = [torch.ones((1, 32, 16)), torch.zeros((1, 16, 32))]
@@ -297,16 +300,6 @@ def test_fuse_cams_uses_an_input_shape_and_warns_for_custom_shape():
     with pytest.warns(UserWarning, match="all 2 CAMs will be interpolated"):
         fused = core._CAM.fuse_cams(cams, (24, 24))
     assert fused.shape == (1, 24, 24)
-
-
-def test_fuse_cams_interpolates_1d_maps_linearly():
-    cams = [torch.tensor([[0.0, 1.0]]), torch.tensor([[0.0, 0.1, 0.1, 0.0]])]
-    resized = torch.nn.functional.interpolate(cams[0].unsqueeze(1), (4,), mode="linear", align_corners=False)
-    expected = torch.maximum(resized.squeeze(1), cams[1])
-
-    fused = core._CAM.fuse_cams(cams)
-    assert fused.shape == (1, 4)
-    torch.testing.assert_close(fused, expected)
 
 
 @pytest.mark.parametrize("requires_grad", [False, True])

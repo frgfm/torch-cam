@@ -247,21 +247,13 @@ def test_refinecam_fuse_cams():
 
     volume = torch.arange(8, dtype=torch.float32).reshape(1, 2, 2, 2)
     assert gradient.RefineCAM.fuse_cams([volume, volume.flip(-1)]).shape == volume.shape
+    signal = gradient.RefineCAM.fuse_cams([torch.tensor([[0.0, 1.0]]), torch.arange(4.0)[None]], normalized=False)
+    assert torch.allclose(signal, torch.tensor([[0.0, 1 / 12, 0.5, 1.0]]))
 
     with pytest.raises(TypeError):
         gradient.RefineCAM.fuse_cams(torch.zeros((1, 2, 2)))
     with pytest.raises(ValueError):
         gradient.RefineCAM.fuse_cams([])
-
-
-def test_refinecam_fuse_cams_interpolates_1d_maps_linearly():
-    cams = [torch.tensor([[0.0, 1.0]]), torch.tensor([[0.0, 1.0, 2.0, 3.0]])]
-    resized = torch.nn.functional.interpolate(cams[0].unsqueeze(1), (4,), mode="linear", align_corners=False)
-    expected = resized.squeeze(1) * torch.tensor([[0.0, 1 / 3, 2 / 3, 1.0]])
-
-    fused = gradient.RefineCAM.fuse_cams(cams, normalized=False)
-    assert fused.shape == (1, 4)
-    torch.testing.assert_close(fused, expected)
 
 
 @pytest.mark.parametrize("base_method", [gradient.GradCAMpp, gradient.LayerCAM, activation.ScoreCAM])
