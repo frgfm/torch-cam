@@ -51,7 +51,10 @@
 一种简单的方法，用于提取 PyTorch 卷积层中特定类别的激活信息。
 
 <p align="center">
-    <img src="https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example.jpg" alt="边境牧羊犬照片及其九种 CAM 热力图叠加结果：CAM、GradCAM、GradCAMpp、SmoothGradCAMpp、ScoreCAM、SSCAM、ISCAM、XGradCAM 和 LayerCAM。所有方法的高响应区域都集中在狗身上，其中 SSCAM 的范围最大。">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example-dark.webp">
+      <img src="https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example-light.webp" alt="边境牧羊犬照片及其九种 CAM 热力图叠加结果：CAM、GradCAM、GradCAMpp、SmoothGradCAMpp、ScoreCAM、SSCAM、ISCAM、XGradCAM 和 LayerCAM。所有方法的高响应区域都集中在狗身上，其中 SSCAM 的范围最大。">
+    </picture>
 </p>
 <p align="center">
     <em>来源：<a href="https://www.woopets.fr/assets/races/000/066/big-portrait/border-collie.jpg">woopets</a> 的图片（激活图由预训练的 <a href="https://pytorch.org/vision/stable/models.html#torchvision.models.resnet18">ResNet-18</a> 生成）</em>
@@ -224,7 +227,10 @@ streamlit run demo/app.py
 python scripts/cam_example.py --arch resnet18 --class-idx 232 --rows 2
 ```
 
-![边境牧羊犬照片及其九种 CAM 热力图叠加结果：CAM、GradCAM、GradCAMpp、SmoothGradCAMpp、ScoreCAM、SSCAM、ISCAM、XGradCAM 和 LayerCAM。所有方法的高响应区域都集中在狗身上，其中 SSCAM 的范围最大。](https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example.jpg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example-dark.webp">
+  <img src="https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example-light.webp" alt="边境牧羊犬照片及其九种 CAM 热力图叠加结果：CAM、GradCAM、GradCAMpp、SmoothGradCAMpp、ScoreCAM、SSCAM、ISCAM、XGradCAM 和 LayerCAM。所有方法的高响应区域都集中在狗身上，其中 SSCAM 的范围最大。">
+</picture>
 
 *可以运行 `python scripts/cam_example.py --help` 查看脚本的所有参数。*
 

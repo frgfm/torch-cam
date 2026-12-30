@@ -6,7 +6,8 @@ classifiers, VLMs and decision models into lazily rendered tabs. The deployed de
 [HuggingFace Spaces](https://huggingface.co/spaces/frgfm/torch-cam) 🤗
 
 <p align="center">
-    <img src="img/example.jpg" alt="A border collie photo beside nine CAM heatmap overlays of it: CAM, GradCAM, GradCAMpp, SmoothGradCAMpp, ScoreCAM, SSCAM, ISCAM, XGradCAM and LayerCAM. Every method is strongest over the dog; SSCAM spreads widest." width="70%">
+    <img src="img/example-light.webp#only-light" alt="A border collie photo beside nine CAM heatmap overlays of it: CAM, GradCAM, GradCAMpp, SmoothGradCAMpp, ScoreCAM, SSCAM, ISCAM, XGradCAM and LayerCAM. Every method is strongest over the dog; SSCAM spreads widest." width="70%">
+    <img src="img/example-dark.webp#only-dark" alt="A border collie photo beside nine CAM heatmap overlays of it: CAM, GradCAM, GradCAMpp, SmoothGradCAMpp, ScoreCAM, SSCAM, ISCAM, XGradCAM and LayerCAM. Every method is strongest over the dog; SSCAM spreads widest." width="70%">
 </p>
 <p align="center">
     <em>Source: image from <a href="https://www.woopets.fr/assets/races/000/066/big-portrait/border-collie.jpg">woopets</a> (activation maps created with a pretrained <a href="https://pytorch.org/vision/stable/models.html#torchvision.models.resnet18">Resnet-18</a>)</em>
@@ -53,7 +54,8 @@ Display it:
 
 --8<-- "README.md:quickstart-overlay"
 
-![Two views of one LayerCAM result for a Samoyed photo. Left: the raw 7 by 7 map with a color scale from 0 to 1, strongest at row 2, column 2, in the upper left. Right: the map over the photo, with red on the dog's face.](img/heatmap.jpg)
+![Two views of one LayerCAM result for a Samoyed photo. Left: the raw 7 by 7 map with a color scale from 0 to 1, strongest at row 2, column 2, in the upper left. Right: the map over the photo, with red on the dog's face.](img/heatmap-light.webp#only-light)
+![Two views of one LayerCAM result for a Samoyed photo. Left: the raw 7 by 7 map with a color scale from 0 to 1, strongest at row 2, column 2, in the upper left. Right: the map over the photo, with red on the dog's face.](img/heatmap-dark.webp#only-dark)
 
 ## How to read a heatmap
 

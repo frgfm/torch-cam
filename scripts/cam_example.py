@@ -176,7 +176,7 @@ def main(args):
         ax.axis("off")
 
     if args.savefig:
-        plt.savefig(args.savefig, dpi=200, bbox_inches="tight", pad_inches=0.1)
+        plt.savefig(args.savefig, dpi=200, bbox_inches="tight", pad_inches=0.1, transparent=True)
     if not args.noblock:
         plt.show()
 

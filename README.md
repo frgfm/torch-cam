@@ -50,7 +50,10 @@ Explain PyTorch decisions: activation maps for image classifiers, detectors, seg
 Debugging one surprising classifier result? Use the [predicted-versus-expected agent workflow](https://docs.fgfm.dev/torch-cam/getting-started/debug-prediction/), install the [portable skill](https://github.com/frgfm/torch-cam/blob/main/.agents/skills/torchcam-debug-prediction/SKILL.md) in your coding agent with `npx skills add frgfm/torch-cam`, or start from [`llms.txt`](https://docs.fgfm.dev/torch-cam/llms.txt).
 
 <p align="center">
-    <img src="https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example.jpg" alt="A border collie photo beside nine CAM heatmap overlays of it: CAM, GradCAM, GradCAMpp, SmoothGradCAMpp, ScoreCAM, SSCAM, ISCAM, XGradCAM and LayerCAM. Every method is strongest over the dog; SSCAM spreads widest.">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example-dark.webp">
+      <img src="https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example-light.webp" alt="A border collie photo beside nine CAM heatmap overlays of it: CAM, GradCAM, GradCAMpp, SmoothGradCAMpp, ScoreCAM, SSCAM, ISCAM, XGradCAM and LayerCAM. Every method is strongest over the dog; SSCAM spreads widest.">
+    </picture>
 </p>
 <p align="center">
     <em>Source: image from <a href="https://www.woopets.fr/assets/races/000/066/big-portrait/border-collie.jpg">woopets</a> (activation maps created with a pretrained <a href="https://pytorch.org/vision/stable/models.html#torchvision.models.resnet18">Resnet-18</a>)</em>
@@ -146,7 +149,10 @@ plt.show()
 ```
 <!-- --8<-- [end:quickstart-overlay] -->
 
-![Two views of one LayerCAM result for a Samoyed photo. Left: the raw 7 by 7 map with a color scale from 0 to 1, strongest at row 2, column 2, in the upper left. Right: the map over the photo, with red on the dog's face.](https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/heatmap.jpg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/heatmap-dark.webp">
+  <img src="https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/heatmap-light.webp" alt="Two views of one LayerCAM result for a Samoyed photo. Left: the raw 7 by 7 map with a color scale from 0 to 1, strongest at row 2, column 2, in the upper left. Right: the map over the photo, with red on the dog's face.">
+</picture>
 
 ### How to read a heatmap
 
@@ -347,7 +353,10 @@ An example script is provided for you to benchmark the heatmaps produced by mult
 python scripts/cam_example.py --arch resnet18 --class-idx 232 --rows 2
 ```
 
-![A border collie photo beside nine CAM heatmap overlays of it: CAM, GradCAM, GradCAMpp, SmoothGradCAMpp, ScoreCAM, SSCAM, ISCAM, XGradCAM and LayerCAM. Every method is strongest over the dog; SSCAM spreads widest.](https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example.jpg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example-dark.webp">
+  <img src="https://raw.githubusercontent.com/frgfm/torch-cam/main/docs/docs/img/example-light.webp" alt="A border collie photo beside nine CAM heatmap overlays of it: CAM, GradCAM, GradCAMpp, SmoothGradCAMpp, ScoreCAM, SSCAM, ISCAM, XGradCAM and LayerCAM. Every method is strongest over the dog; SSCAM spreads widest.">
+</picture>
 
 *All script arguments can be checked using `python scripts/cam_example.py --help`*
 
