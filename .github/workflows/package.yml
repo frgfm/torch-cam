@@ -26,39 +26,40 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: package-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   install:
-    if: github.event_name != 'push'
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        python: ['3.11', '3.12', '3.13', '3.14']
+        # Windows and macOS runners are slow to start, so pull requests only use Linux.
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest", "windows-latest", "macos-latest"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
       - uses: $/.github/actions/setup
-        with:
-          python-version: ${{ matrix.python }}
       - name: Build the package
         run: make build
-      - name: Install the engine
+      - name: Install and import the engine on each Python version
         shell: bash
         env:
           UV_TORCH_BACKEND: cpu
-        run: uv pip install dist/*.whl
-      - name: Check that we can import the engine
-        shell: bash
         run: |
-          cd "$RUNNER_TEMP"
-          python -c "import torchcam; print(torchcam.__version__)"
+          for python in 3.11 3.12 3.13 3.14; do
+            uv venv --clear --python "$python"
+            uv pip install dist/*.whl
+            (cd "$RUNNER_TEMP" && python -c "import sys, torchcam; assert sys.version.startswith('$python.'), sys.version; print(torchcam.__version__)")
+          done
 
   numpy-compatibility:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest", "windows-latest", "macos-latest"]') }}
         numpy: ['numpy==1.26.4', 'numpy>=2,<3']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -86,7 +87,6 @@ jobs:
           python -m pytest "$GITHUB_WORKSPACE/tests" --import-mode=importlib --no-cov
 
   code-quality:
-    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -102,17 +102,7 @@ jobs:
           ruff --version
           UV_NO_SYNC=1 make lint-check
           UV_NO_SYNC=1 make typing-check
-
-  headers:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - name: Check the headers
-        uses: frgfm/lint-my-headers@879d4a8d107215724f2848ae40e485a2c4f97adb # v0.8.0
+          UV_NO_SYNC=1 make headers-check
 
   test:
     runs-on: ubuntu-latest
@@ -149,36 +139,23 @@ jobs:
           python -m pytest "$GITHUB_WORKSPACE/tests" --import-mode=importlib --cov-report "xml:$GITHUB_WORKSPACE/coverage.xml"
           uv publish --dry-run --trusted-publishing never --token dry-run "$GITHUB_WORKSPACE"/dist/*
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          path: ./coverage.xml
-          name: coverage-reports
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: github.event_name == 'release'
         with:
           path: dist/
           name: release-distributions
           if-no-files-found: error
-
-  codecov-upload:
-    runs-on: ubuntu-latest
-    needs: test
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          name: coverage-reports
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+        if: github.event_name != 'release'  # Codecov must not block publishing
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           flags: unittests
           files: ./coverage.xml
+          disable_search: true
           fail_ci_if_error: true
 
   publish:
     if: github.event_name == 'release'
-    needs: [install, numpy-compatibility, code-quality, headers, test]
+    needs: [install, numpy-compatibility, code-quality, test]
     runs-on: ubuntu-latest
     permissions:
       # For PyPI's trusted publishing.

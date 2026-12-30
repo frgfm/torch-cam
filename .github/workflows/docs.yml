@@ -9,8 +9,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.event_name == 'push' && 'pages' || github.run_id }}
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'push' && 'pages' || format('docs-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -23,6 +23,7 @@ jobs:
       - name: Build documentation
         env:
           UV_TORCH_BACKEND: cpu
+          UV_NO_SYNC: '1'  # Otherwise uv run replaces CPU torch with the CUDA build
         run: |
           make install-docs
           make build-docs

@@ -114,7 +114,7 @@ distance is 1. Removing green leaves the original prediction unchanged, but flip
 augmented prediction to "red absent". `controlled-check.json` records all four conditions.
 The script checks the probability identity and nuisance-removal class change. Tests also
 check the map displacement and distance. The existing scripts workflow runs it and uploads
-`flip-reliance-results`, including the panel and the numerical checks. This is a controlled diagnostic, not a trained-model
+`scripts-results`, including the panel and the numerical checks. This is a controlled diagnostic, not a trained-model
 or generalization benchmark; its explicitly known label rule establishes the nuisance cue.
 
 ## Use your own training loop
