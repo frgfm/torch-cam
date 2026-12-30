@@ -600,11 +600,12 @@ def test_smoothgradcampp_restores_input_hook_on_error(mock_img_tensor, monkeypat
 
 
 @pytest.mark.parametrize("dtype", [torch.float16, torch.bfloat16])
-def test_smoothgradcampp_half_precision(dtype):
-    model = _tiny_model().to(dtype=dtype)
-    with gradient.SmoothGradCAMpp(model, "2", num_samples=2) as extractor:
-        scores = model(torch.rand((1, 3, 8, 8), dtype=dtype))
-        _verify_cam(extractor(0, scores)[0], (1, 8, 8))
+@pytest.mark.parametrize("method", [gradient.SmoothGradCAMpp, gradient.XGradCAM])
+def test_half_precision_inactive_channels(method, dtype):
+    model = nn.Sequential(nn.Identity(), *_tiny_model()).to(dtype=dtype)
+    input_tensor = torch.zeros((1, 3, 8, 8), dtype=dtype, requires_grad=True)
+    with method(model, "0") as extractor:
+        _verify_cam(extractor(0, model(input_tensor))[0], (1, 8, 8))
 
 
 def test_smoothgradcampp_integer_input():
