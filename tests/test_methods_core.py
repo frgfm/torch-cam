@@ -286,6 +286,9 @@ def test_fuse_cams():
     assert cam.ndim == cams[0].ndim
     assert cam.shape == (1, 16, 16)
 
+    cam = core._CAM.fuse_cams([torch.tensor([[0.0, 1.0]]), torch.zeros((1, 4))])
+    assert torch.allclose(cam, torch.tensor([[0.0, 0.25, 0.75, 1.0]]))
+
 
 def test_fuse_cams_uses_an_input_shape_and_warns_for_custom_shape():
     cams = [torch.ones((1, 32, 16)), torch.zeros((1, 16, 32))]

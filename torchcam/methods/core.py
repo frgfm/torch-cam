@@ -427,8 +427,8 @@ class _CAM:
         """Fuse class activation maps from different layers.
 
         When no target shape is supplied, the input map with the most spatial locations sets the output shape. Other
-        maps are interpolated to match it. For 2D maps, interpolation is bilinear; for 3D maps, it is trilinear. Both
-        use ``align_corners=False``. A target shape outside the input shapes interpolates every map and emits a
+        maps are interpolated to match it: linearly in 1D, bilinearly in 2D and trilinearly in 3D, all with
+        ``align_corners=False``. A target shape outside the input shapes interpolates every map and emits a
         warning; downsampling also emits a warning because it can remove spatial detail. A single map cannot be resized
         here; use ``torch.nn.functional.interpolate`` for that. Resize maps explicitly before fusion to choose a
         different interpolation mode.
@@ -464,7 +464,7 @@ class _CAM:
     @staticmethod
     def _fuse_cams(cams: list[Tensor], target_shape: tuple[int, ...]) -> Tensor:
         # Interpolate one CAM at a time to bound peak memory.
-        interpolation_mode = "bilinear" if cams[0].ndim == 3 else "trilinear" if cams[0].ndim == 4 else "nearest"
+        interpolation_mode = {2: "linear", 3: "bilinear", 4: "trilinear"}[cams[0].ndim]
         scaled_cams = (
             F.interpolate(
                 cam.unsqueeze(1),

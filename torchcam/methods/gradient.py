@@ -946,8 +946,8 @@ class RefineCAM(_CAMWrapper):
     ) -> Tensor:
         """Normalize, resize, and multiply maps from multiple layers.
 
-        The input map with the most spatial locations sets the output shape when ``target_shape`` is omitted. For 2D
-        maps, interpolation is bilinear; for 3D maps, it is trilinear. Both use ``align_corners=False``. A target shape
+        The input map with the most spatial locations sets the output shape when ``target_shape`` is omitted.
+        Interpolation is linear in 1D, bilinear in 2D and trilinear in 3D, all with ``align_corners=False``. A target shape
         outside the input shapes interpolates every map and emits a warning; downsampling also emits a warning because
         it can remove spatial detail. A single map cannot be resized here. Resize maps explicitly before fusion to
         choose a different interpolation mode.
@@ -962,14 +962,13 @@ class RefineCAM(_CAMWrapper):
             raise ValueError("argument `cams` cannot be an empty list")
 
         shape = _resolve_fusion_shape(cams, target_shape)
-        interpolation_mode = "bilinear" if cams[0].ndim == 3 else "trilinear" if cams[0].ndim == 4 else "nearest"
-        resize_kwargs = {} if interpolation_mode == "nearest" else {"align_corners": False}
+        interpolation_mode = {2: "linear", 3: "bilinear", 4: "trilinear"}[cams[0].ndim]
         resized_cams = [
             F.interpolate(
                 _CAM._normalize(cam.clone()).unsqueeze(1),  # noqa: SLF001
                 shape,
                 mode=interpolation_mode,
-                **resize_kwargs,
+                align_corners=False,
             )
             for cam in cams
         ]
