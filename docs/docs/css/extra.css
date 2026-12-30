@@ -1,0 +1,8 @@
+/* Center illustrations at the diagrams' natural size, so their labels match the body text. */
+.md-typeset p:has(> img) {
+  text-align: center;
+}
+
+.md-typeset p > img {
+  max-width: min(100%, 32rem);
+}
