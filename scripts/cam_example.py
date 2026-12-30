@@ -122,9 +122,12 @@ def main(args):
     resize_image = partial(resize, interpolation=preprocess.interpolation, antialias=preprocess.antialias)
     if args.full_image:
         # Squash the whole image into the model's square input, so the maps cover all of it.
-        model_view = pil_img
-        squashed = to_tensor(resize_image(pil_img, preprocess.crop_size * 2))
+        height_width = preprocess.crop_size * 2  # crop_size is a one-item list
+        squashed = to_tensor(resize_image(pil_img, height_width))
         img_tensor = normalize(squashed, preprocess.mean, preprocess.std).to(device=device)
+        # Panels are about 300 pixels wide: overlays at full photo size would need gigabytes of memory.
+        model_view = pil_img.copy()
+        model_view.thumbnail((1024, 1024))
     else:
         # Retain the model's resize/crop for overlays.
         model_view = center_crop(resize_image(pil_img, preprocess.resize_size), preprocess.crop_size)
@@ -199,7 +202,11 @@ def _build_parser():
         default="https://www.woopets.fr/assets/races/000/066/big-portrait/border-collie.jpg",
         help="The image to extract CAM from",
     )
-    parser.add_argument("--full-image", action="store_true", help="Squash the whole image instead of cropping it")
+    parser.add_argument(
+        "--full-image",
+        action="store_true",
+        help="Squash the whole image instead of cropping it (can change the prediction)",
+    )
     parser.add_argument("--class-idx", type=int, default=None, help="Class index to inspect (defaults to prediction)")
     parser.add_argument(
         "--device",

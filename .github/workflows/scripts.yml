@@ -33,7 +33,7 @@ jobs:
           UV_TORCH_BACKEND: cpu
         run: uv pip install --system --upgrade -e '.[scripts]'
       - name: Create a sample image
-        run: python -c "from PIL import Image; Image.new('RGB', (256, 256), 'red').save('sample.png')"
+        run: python -c "from PIL import Image; Image.new('RGB', (256, 320), 'red').save('sample.png')"
       - name: CAM example
         run: python scripts/cam_example.py --arch resnet18 --weights none --img sample.png --noblock --method LayerCAM,RefineCAM --target layer3,layer4 --savefig cnn.png
       - name: CAM example with LeGrad

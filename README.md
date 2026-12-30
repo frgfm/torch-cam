@@ -178,7 +178,7 @@ else:
 **What a heatmap does not prove:** it shows where a method links the image to a class score. It does not prove that the model is right, that the region caused the decision, or that the model is safe to use. Do not use it alone for a medical or other high-stakes decision.
 
 - **If two methods disagree,** neither is right by default: each measures something different. Check that both use the same class and layer, then [measure how the score changes](https://docs.fgfm.dev/torch-cam/reference/metrics/) when the highlighted regions are masked. Do not just keep the map that looks best.
-- **If you doubt a map,** compute it again with an untrained copy of the model (`weights=None`). If both maps look alike, the map says little about [what the model learned](https://arxiv.org/abs/1810.03292).
+- **If you doubt a map,** compute it again for the same `class_idx` with an untrained copy of the model (`weights=None`). If both maps look alike, the map says little about [what the model learned](https://arxiv.org/abs/1810.03292).
 - **If a map is blank,** it is uninformative. It does not mean that a feature is absent. See [Troubleshooting](https://docs.fgfm.dev/torch-cam/getting-started/troubleshooting/).
 <!-- --8<-- [end:heatmap-guide] -->
 

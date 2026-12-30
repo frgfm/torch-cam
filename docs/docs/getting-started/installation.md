@@ -14,7 +14,8 @@ These features are not in 0.5.0 and need the Git install: `EigenCAM`, `TAM`, `En
 
 Some results also differ without an error. In 0.5.0, `GradCAMpp` and `SmoothGradCAMpp` compute incorrect weights, which
 also affects `RefineCAM` because it uses `GradCAMpp` by default. The metrics also give the `logits_fn` scores to the CAM
-method instead of the raw model output.
+method instead of the raw model output. It can also [return a stale map](troubleshooting.md#hook-lifecycle) when a forward pass skips a
+target layer, and [distort overlays](debug-prediction.md#result-contract) on images that are not 8-bit.
 
 The development version requires PyTorch 2.13 or higher within the 2.x series and supports both NumPy 1.26.4
 and NumPy 2 (`numpy>=1.26.4,<3`). This floor includes fixes for
