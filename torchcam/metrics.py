@@ -263,12 +263,14 @@ class ClassificationMetric:
                 return
 
             cam = _resize_cam(cam[~discard], tuple(input_tensor.shape[2:]))
-            valid_input = input_tensor[~discard]
             selected_scores = selected_scores[~discard]
             valid_indices, valid_targets = _filter_selection(target_indices, target_fns, ~discard)
 
             with self.cam_extractor._hooks_off(), torch.inference_mode():  # noqa: SLF001
-                _, masked_scores = _get_outputs(self.cam_extractor, self.logits_fn, cam.unsqueeze(1) * valid_input)
+                masked_input = cam.unsqueeze(1) * input_tensor[~discard]
+                if input_tensor.is_floating_point():
+                    masked_input = masked_input.to(input_tensor.dtype)
+                _, masked_scores = _get_outputs(self.cam_extractor, self.logits_fn, masked_input)
             masked_scores = _validate_scores(
                 _select_scores(masked_scores, valid_indices, valid_targets), nonnegative=True
             )

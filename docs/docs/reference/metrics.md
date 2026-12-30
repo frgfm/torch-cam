@@ -34,6 +34,8 @@ Preserve the class identity and order expected by the CAM extractor when adaptin
 
 ![Average Drop and Increase in Confidence compare the selected-class score on the original and CAM-masked inputs.](../img/classification-metrics.svg)
 
+For floating-point inputs, `ClassificationMetric` sends the masked input back to the model in the original input dtype, even when the CAM uses higher precision.
+
 Average Drop uses the exact relative loss for each positive original confidence. It does not add an epsilon to the denominator, which would suppress drops at small confidence values. When the original confidence is zero, its drop is defined as zero. A larger masked confidence still counts as an increase.
 
 Selected original and masked scores must be finite and nonnegative. Positive raw scores remain supported, but use probabilities to compare with published confidence metrics. Negative scores raise `ValueError`; Average Drop has no confidence-loss interpretation for a negative denominator. Use deletion/insertion for signed scalar targets.

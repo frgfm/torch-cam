@@ -8,7 +8,7 @@ import torch
 from torch import nn
 
 from torchcam import metrics
-from torchcam.methods import FinerCAM, GradCAM, LayerCAM, RefineCAM, ScoreCAM, SmoothGradCAMpp
+from torchcam.methods import FinerCAM, GradCAM, GradCAMpp, LayerCAM, RefineCAM, ScoreCAM, SmoothGradCAMpp
 
 
 class _SumClassifier(nn.Module):
@@ -115,6 +115,18 @@ def test_classification_metric_exact_value():
     metric.update(_exact_input(), class_idx=0)
 
     assert metric.summary() == pytest.approx({"avg_drop": 0.6, "conf_increase": 0})
+
+
+@pytest.mark.parametrize("dtype", [torch.float16, torch.bfloat16])
+def test_classification_metric_preserves_input_dtype_with_gradcampp(dtype):
+    model = _ConvClassifier().to(dtype=dtype)
+    inputs = torch.tensor([[[[0.125, 0.25], [0.25, 0.375]]]], dtype=dtype)
+    with GradCAMpp(model, "conv2") as extractor:
+        metric = metrics.ClassificationMetric(extractor)
+        metric.update(inputs, class_idx=0)
+
+    # The normalized CAM is [[0, 0.5], [0.5, 1]], so the score drops from 1 to 0.625.
+    assert metric.summary() == pytest.approx({"avg_drop": 0.375, "conf_increase": 0.0})
 
 
 def test_classification_metric_accepts_output_targets():
