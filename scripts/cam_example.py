@@ -175,7 +175,7 @@ def main(args):
         ax = axes.flat[idx]
 
         ax.imshow(result)
-        ax.set_title(f"{name}\n{'class-independent' if name == 'EigenCAM' else class_name}", size=8)
+        ax.set_title(name, size=8)
 
     for ax in axes.flat:
         ax.axis("off")
