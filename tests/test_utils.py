@@ -13,7 +13,7 @@ def _legacy_overlay_mask(
 ) -> Image.Image:
     cmap = colormaps.get_cmap(colormap)
     overlay = mask.resize(img.size, resample=Resampling.BICUBIC)
-    overlay = (255 * cmap(np.asarray(overlay) ** 2)[:, :, :3]).astype(np.uint8)
+    overlay = (255 * cmap((np.asarray(overlay) / 255) ** 2)[:, :, :3]).astype(np.uint8)
     bg_img = np.asarray(img) if len(img.getbands()) == 3 else np.asarray(img)[..., np.newaxis].repeat(3, axis=-1)
     return Image.fromarray((alpha * bg_img + (1 - alpha) * overlay).astype(np.uint8))
 
@@ -25,7 +25,7 @@ def test_overlay_mask(shape: tuple[int, ...]):
 
     actual = utils.overlay_mask(img, mask, alpha=0.7)
     expected = np.zeros((4, 4, 3), dtype=np.uint8)
-    expected[..., 2] = 39
+    expected[..., 0] = 38
 
     assert isinstance(actual, Image.Image)
     np.testing.assert_array_equal(np.asarray(actual), expected)

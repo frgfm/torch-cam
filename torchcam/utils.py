@@ -45,9 +45,9 @@ def overlay_mask(img: Image, mask: Image, colormap: Colormap | str = "jet", alph
         raise ValueError("img argument needs to be a grayscale or RGB image")
 
     cmap = colormaps.get_cmap(colormap)
-    # Resize mask and apply colormap
+    # Resize mask and apply colormap, scaling integer masks to [0, 1]
     overlay = mask.resize(img.size, resample=Resampling.BICUBIC)
-    overlay = cmap(np.asarray(overlay) ** 2, bytes=True)[:, :, :3]
+    overlay = cmap((np.asarray(overlay) / {"L": 255, "I;16": 65535}.get(mask.mode, 1)) ** 2, bytes=True)[:, :, :3]
     if img.mode in {"L", "RGB"} and overlay.ndim == 3 and np.isfinite(alpha):
         return blend(fromarray(overlay), img.convert("RGB"), alpha)
     # Overlay the image with the mask
