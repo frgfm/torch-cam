@@ -2,7 +2,7 @@
 
 Apart from qualitative visual comparison, it is important to have a refined evaluation metric for class activation maps. This submodule is dedicated to the evaluation of CAM methods.
 
-Run the [performance benchmark notebook](https://github.com/frgfm/notebooks/blob/main/torch-cam/performance_benchmark.ipynb) ([Colab](https://colab.research.google.com/github/frgfm/notebooks/blob/main/torch-cam/performance_benchmark.ipynb)) to evaluate confidence scores and deletion/insertion AUCs, compare explicit baselines, and record runtime metadata.
+Run the [performance benchmark notebook](../notebooks/performance_benchmark.ipynb) ([Colab](https://colab.research.google.com/github/frgfm/torch-cam/blob/main/notebooks/performance_benchmark.ipynb)) to evaluate confidence scores and deletion/insertion AUCs, compare explicit baselines, and record runtime metadata.
 
 `output_fn` is not in 0.5.0. That release also uses the `logits_fn` scores to compute the CAM, so its results can differ. [Install from source](../getting-started/installation.md) for the behavior described here.
 

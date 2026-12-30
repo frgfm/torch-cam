@@ -101,7 +101,7 @@ build-docs: ${DOCS_DIR}
 build-docs-cloudflare: ${DOCS_DIR}
 	uv venv --python 3.11
 	UV_TORCH_BACKEND=cpu $(MAKE) install-docs
-	UV_NO_SYNC=true EXECUTE_NOTEBOOKS=true $(MAKE) build-docs
+	UV_NO_SYNC=true $(MAKE) build-docs
 	# docs.fgfm.dev is shared between projects, so the site lives under /torch-cam/
 	rm -rf ${DOCS_DIR}/dist
 	mkdir ${DOCS_DIR}/dist
