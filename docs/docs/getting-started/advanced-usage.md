@@ -19,8 +19,8 @@ embedding layer. The integration path depends on what your model accepts and ret
 | timm or Hugging Face CNN | Native (timm) or logits wrapper (Hugging Face) | See [timm and Hugging Face models](#timm-and-hugging-face-models). |
 | Other ViT or Swin classifier | Adapter required | Set `target_layer` and reshape tokens with `reshape_transform`; `LeGrad` only supports the contract below. |
 | Detection, segmentation, embedding, or other output | Native with `targets` | Define a scalar target; gradient methods require it to remain differentiable. |
-| Multimodal language model | State adapter with `TAM` (not in 0.5.0) | Final language-model image/text states, context token IDs, and a linear vocabulary head. |
-| Text decision classifier | Native with [`TokenIG`](text-decisions.md) (not in 0.5.0) | Differentiable class scores and an input embedding module; optional output selector and token mask. |
+| Multimodal language model | State adapter with `TAM` | Final language-model image/text states, context token IDs, and a linear vocabulary head. |
+| Text decision classifier | Native with [`TokenIG`](text-decisions.md) | Differentiable class scores and an input embedding module; optional output selector and token mask. |
 
 ## Use your own model
 
@@ -98,7 +98,7 @@ with LayerCAM(model, ["layer2", "layer3", "layer4"]) as cam_extractor:
 With multiple maps of different shapes, fusion uses the shape of the input map with the most spatial locations by
 default and interpolates the other maps to match. A custom `target_shape` that matches none of the maps warns that
 every map will be interpolated; downsampling also warns because it can remove detail. A single map cannot be resized
-through `fuse_cams` (0.5.0 ignores `target_shape` instead of raising an error); use `torch.nn.functional.interpolate` to resize one map or choose another interpolation
+through `fuse_cams`; use `torch.nn.functional.interpolate` to resize one map or choose another interpolation
 mode. Two-dimensional maps use bilinear interpolation and three-dimensional maps use trilinear interpolation, both
 with `align_corners=False`.
 
@@ -184,11 +184,6 @@ with LayerCAM(model) as cam_extractor:  # resolves to backbone.layer4 for DeepLa
     output = model(input_batch)  # {"out": (N, classes, H, W), ...}
     cams = cam_extractor(scores=output, targets=lambda sample: sample["out"][5][region_mask].mean())
 ```
-
-Version 0.5.0 selects unsuitable default layers for these detection and segmentation models, and rejects dictionaries.
-There, pass `"backbone.body.layer4"` to `GradCAM` for detection. For segmentation, use
-`LayerCAM(model, "backbone.layer4")`, `scores=output["out"]` and
-`targets=lambda sample: sample[5][region_mask].mean()`.
 
 For an embedding tensor shaped `(N, embedding_dim)`, the target can be its similarity to another embedding:
 
@@ -421,7 +416,7 @@ extra spatial dimension). Note that `overlay_mask` works on 2D PIL images, so ov
 | Method                      | Needs gradients | Relative cost            | Notes |
 | --------------------------- | --------------- | ------------------------ | ----- |
 | `CAM`                       | no              | cheapest                 | needs global pooling + a **single** `nn.Linear` head (e.g. ResNet); fails on multi-FC heads like VGG |
-| `EigenCAM`                  | no              | one SVD per sample and layer | not in 0.5.0; class-independent principal-component map; no classifier head required |
+| `EigenCAM`                  | no              | one SVD per sample and layer | class-independent principal-component map; no classifier head required |
 | `GradCAM`                   | yes             | one backward pass        | robust default for most CNNs |
 | `LayerCAM`                  | yes             | one backward pass        | lowest average drop in our historical benchmark; ideal when fusing layers |
 | `FinerCAM`                  | yes             | one backward pass        | contrastive fine-grained cues with `GradCAM`, `GradCAMpp`, or `LayerCAM` |
@@ -467,8 +462,6 @@ native prefix replay, and compare masking high- and low-ranked regions for sever
 Gradient sensitivity alone does not establish causal relevance. Quantized inference engines may not expose gradients.
 
 ### Gradient-free TAM
-
-`TAM` is not in 0.5.0; [install from source](installation.md).
 
 [`TAM`](../reference/methods.md#torchcam.methods.TAM) explains which image regions activate a selected vocabulary token.
 It uses final **language-model** states, rather than the vision encoder's features, and requires no gradients,

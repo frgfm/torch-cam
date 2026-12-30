@@ -2,8 +2,7 @@
 
 `TokenAblation` measures single-token replacement effects without gradients. `TokenIG` explains differentiable
 classifiers with [Integrated Gradients](https://arxiv.org/abs/1703.01365) on word embeddings. Neither adds a tokenizer,
-Transformers or Laya dependency. They are not in 0.5.0;
-[install from source](installation.md).
+Transformers or Laya dependency.
 
 --8<-- "README.md:quickstart-text"
 

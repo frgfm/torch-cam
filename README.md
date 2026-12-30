@@ -62,15 +62,13 @@ Debugging one surprising classifier result? Use the [predicted-versus-expected a
 
 ## Why TorchCAM
 
-- **13 CAM methods plus VLM token maps**: from CAM and Grad-CAM to class-independent EigenCAM\*, LeGrad, RefineCAM and [TAM](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/#token-activation-maps-for-vlms)\*.
+- **13 CAM methods plus VLM token maps**: from CAM and Grad-CAM to class-independent EigenCAM, LeGrad, RefineCAM and [TAM](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/#token-activation-maps-for-vlms).
 - **CNNs and Vision Transformers**: automatic target-layer resolution for CNNs, LeGrad and reshape transforms for ViTs.
 - **Beyond classification**: explain [detections, segmentation masks and embeddings](https://docs.fgfm.dev/torch-cam/getting-started/advanced-usage/#understanding-targets-and-the-call-signature) with the same extractors.
-- **Text decision models**: fast `TokenAblation`\* measures each token's effect; `TokenIG`\* provides embedding Integrated Gradients with numerical checks. Both return class-specific signed maps, including for Laya's decision architecture.
+- **Text decision models**: fast `TokenAblation` measures each token's effect; `TokenIG` provides embedding Integrated Gradients with numerical checks. Both return class-specific signed maps, including for Laya's decision architecture.
 - **Lean**: fully typed, with only 4 runtime dependencies (PyTorch, NumPy, Pillow, Matplotlib).
 - **Measurable**: built-in faithfulness metrics (average drop, increase in confidence, deletion/insertion).
 - **Agent-ready**: `explain()` saves a manifest-backed evidence bundle that humans and coding agents can verify.
-
-\* Not in the stable 0.5.0 release: install the [latest version](#latest-version).
 
 ## Quick Tour
 
@@ -220,7 +218,6 @@ Pass `expected_class_idx` to compare the prediction with the class you expected.
 ### Explain a text decision
 
 Use your existing classifier and tokenizer; TorchCAM adds no Transformers or Laya dependency.
-`TokenAblation` and `TokenIG` are not in 0.5.0: install from source, as shown below.
 
 <!-- --8<-- [start:quickstart-text] -->
 ```python
@@ -252,7 +249,7 @@ efficiency, the result contract, and Laya integration.
 
 ## Setup
 
-Python 3.11 or higher and [uv](https://docs.astral.sh/uv/)/[pip](https://pip.pypa.io/en/stable/installation/) are required to install TorchCAM. Both versions below support NumPy 1.26.4 and NumPy 2 (`numpy>=1.26.4,<3`). Use the torchvision release that matches your PyTorch version. PyTorch publishes no Intel Mac wheels for the versions TorchCAM supports.
+Python 3.11 or higher and [uv](https://docs.astral.sh/uv/)/[pip](https://pip.pypa.io/en/stable/installation/) are required to install TorchCAM. It requires PyTorch 2.13 or higher (`torch>=2.13,<3`, paired with torchvision 0.28), Pillow 13 or higher, and NumPy 1.26.4 or NumPy 2 (`numpy>=1.26.4,<3`). On macOS, the PyTorch wheels need Apple Silicon and macOS 14 or later.
 
 ### Stable release
 
@@ -262,8 +259,6 @@ You can install the last stable release of the package using [pypi](https://pypi
 pip install torchcam
 ```
 
-Version 0.5.0 requires PyTorch 2.4.1 or higher (`torch>=2.4.1,<3`) and Pillow 9.3 or higher.
-
 ### Latest version
 
 Alternatively, if you wish to use the latest features of the project that haven't made their way to a release yet, you can install the package from source:
@@ -271,8 +266,6 @@ Alternatively, if you wish to use the latest features of the project that haven'
 ```shell
 pip install "torchcam @ git+https://github.com/frgfm/torch-cam.git"
 ```
-
-This version requires PyTorch 2.13 or higher (`torch>=2.13,<3`, paired with torchvision 0.28) and Pillow 13 or higher. On macOS, its PyTorch wheels need Apple Silicon and macOS 14 or later.
 
 
 ## CAM Zoo
