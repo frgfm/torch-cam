@@ -12,24 +12,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: scripts-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   scripts:
-    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: cam-example
-            command: python scripts/cam_example.py --arch resnet18 --weights none --img sample.png --noblock --method LayerCAM,RefineCAM --target layer3,layer4 --savefig cnn.png
-          - name: cam-example-legrad
-            command: python scripts/cam_example.py --arch vit_b_16 --weights none --img sample.png --noblock --method LeGrad --target encoder.layers.encoder_layer_11 --savefig vit.png
-          - name: eval-latency
-            command: |
-              python scripts/eval_latency.py LayerCAM --weights none --size 64 --it 3 --warmup 1 --repeat 2 --scope end-to-end --output latency.json
-              python scripts/eval_latency.py ScoreCAM --arch mobilenet_v3_small --weights none --size 64 --it 1 --warmup 0 --repeat 1 --output score.json
-          - name: flip-reliance
-            command: python scripts/flip_reliance_example.py controlled-flip
+    env:
+      MPLBACKEND: Agg
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -41,16 +32,21 @@ jobs:
         env:
           UV_TORCH_BACKEND: cpu
         run: uv pip install --system --upgrade -e '.[scripts]'
-
-      - name: Run analysis script
-        env:
-          MPLBACKEND: Agg
+      - name: Create a sample image
+        run: python -c "from PIL import Image; Image.new('RGB', (256, 256), 'red').save('sample.png')"
+      - name: CAM example
+        run: python scripts/cam_example.py --arch resnet18 --weights none --img sample.png --noblock --method LayerCAM,RefineCAM --target layer3,layer4 --savefig cnn.png
+      - name: CAM example with LeGrad
+        run: python scripts/cam_example.py --arch vit_b_16 --weights none --img sample.png --noblock --method LeGrad --target encoder.layers.encoder_layer_11 --savefig vit.png
+      - name: Latency evaluation
         run: |
-          python -c "from PIL import Image; Image.new('RGB', (256, 256), 'red').save('sample.png')"
-          ${{ matrix.command }}
+          python scripts/eval_latency.py LayerCAM --weights none --size 64 --it 3 --warmup 1 --repeat 2 --scope end-to-end --output latency.json
+          python scripts/eval_latency.py ScoreCAM --arch mobilenet_v3_small --weights none --size 64 --it 1 --warmup 0 --repeat 1 --output score.json
+      - name: Flip reliance
+        run: python scripts/flip_reliance_example.py controlled-flip
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: ${{ matrix.name }}-results
+          name: scripts-results
           path: |
             *.json
             cnn.png
